@@ -1,0 +1,12 @@
+node_modules/
+output/*.png
+output/*.jpg
+data/cache/raw/
+data/cache/*.json
+!.gitkeep
+.DS_Store
+*.log
+.huashu-design/
+polish-shots/
+data/probe/
+data/measure.json

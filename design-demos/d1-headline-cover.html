@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-platform="d1">
+<head>
+<meta charset="utf-8">
+<title>每日热度 · 头版</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+  --body:36px;
+  --pad-t:64px;
+  --pad-r:72px;
+  --pad-b:52px;
+  --pad-l:72px;}
+  html,body{width:1080px;height:1440px;overflow:hidden;background:#fff}
+  body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  img{display:block}
+  
+.page{width:100%;height:100%;background:#FAF9F4;color:#14130F;
+  padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);display:flex;flex-direction:column;
+  font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif}
+.masthead{display:flex;justify-content:space-between;align-items:flex-start}
+.title{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 2.78);line-height:0.94;letter-spacing:-0.05em}
+.title em{font-style:normal;color:#B3261E}
+.datestamp{text-align:right;font-family:Georgia,"Times New Roman",serif;padding-top:6px}
+.datestamp .big{font-size:calc(var(--body) * 1.67);line-height:1;letter-spacing:-0.02em}
+.datestamp .small{margin-top:12px;font-size:calc(var(--body) * 0.53);letter-spacing:0.16em;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#4A4740}
+.rule-double{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:28px}
+.kicker{display:flex;justify-content:space-between;font-size:calc(var(--body) * 0.53);letter-spacing:0.06em;color:#4A4740;
+  margin-top:16px;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.lead{margin-top:24px;padding-top:20px;border-top:1px solid #C9C4B6}
+.lead .tag{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.53);letter-spacing:0.34em;color:#B3261E}
+.lead h2{margin-top:14px;font-size:calc(var(--body) * 1.22);line-height:1.46;font-weight:400;letter-spacing:0.005em}
+.lead .srcwrap{margin-top:10px}
+.cols{display:block;margin-top:26px;border-top:1px solid #C9C4B6;padding-top:6px}
+.item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid #E2DDD0}
+.item:first-child{padding-top:0}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.47);color:#B3261E;min-width:28px;padding-top:9px}
+.item .txt{flex:1}
+.item p{font-size:var(--body);line-height:1.56}
+.item .src{margin-top:8px}
+.tip{margin-top:auto;padding:8px 0 18px 22px;border-left:2px solid #DDD7C8;font-family:"KaiTi","STKaiti",serif;
+  font-size:calc(var(--body) * 0.78);line-height:1.62;color:#4A4740}
+  font-size:calc(var(--body) * 0.78);line-height:1.62;color:#4A4740}
+.tip b{display:block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.47);font-weight:400;
+  letter-spacing:0.3em;color:#B3261E;margin-bottom:8px}
+.weather{margin-top:18px;border-top:2px solid #14130F;padding-top:14px;display:flex;align-items:baseline;gap:34px;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.weather .city{font-size:calc(var(--body) * 0.89)}
+.weather .temp{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 1.5);line-height:1;letter-spacing:-0.02em}
+.weather .deg{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.7);vertical-align:baseline;margin-left:3px}
+.weather .meta{font-size:calc(var(--body) * 0.55);color:#4A4740;letter-spacing:0.04em;line-height:1.7}
+.weather .aqi{margin-left:auto;text-align:right;font-size:calc(var(--body) * 0.5);color:#4A4740;letter-spacing:0.04em}
+.weather .aqi b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:var(--body);color:#14130F;font-weight:400}
+.foot{margin-top:16px;font-size:calc(var(--body) * 0.42);color:#8C8778;letter-spacing:0.05em;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;display:flex;justify-content:space-between;align-items:flex-end}
+.sect{margin-top:26px;border-top:2px solid #14130F;padding-top:14px;display:flex;align-items:baseline;
+  justify-content:space-between;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.sect b{font-size:calc(var(--body) * 0.94);font-weight:400;letter-spacing:-0.01em}
+.sect span{font-size:calc(var(--body) * 0.5);color:#4A4740;letter-spacing:0.1em}
+.list{margin-top:14px}
+.list .row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #E2DDD0}
+.list .row:last-child{border-bottom:0}
+.list .n{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.45);color:#B3261E;min-width:26px;padding-top:8px}
+.list .body{flex:1}
+.list .t{font-size:var(--body);line-height:1.52;display:block}
+.list .src{margin-top:7px}
+.hotgrid{columns:2;column-gap:46px;margin-top:10px}
+.hotcol{break-inside:avoid;display:inline-block;width:100%;margin-top:24px}
+.hotcol .h{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.72);letter-spacing:0.1em;display:flex;
+  justify-content:space-between;align-items:baseline;border-top:1px solid #C9C4B6;padding-top:14px}
+.hotcol .h span{font-size:calc(var(--body) * 0.42);color:#8C8778;letter-spacing:0.14em}
+.hotcol .r{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #EDE8DC}
+.hotcol .r:last-child{border-bottom:0}
+.hotcol .r i{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.4);color:#B3261E;font-style:normal;
+  min-width:20px;padding-top:6px}
+.hotcol .r p{font-size:calc(var(--body) * 0.7);line-height:1.5}
+.hist{margin-top:auto;border-top:1px solid #C9C4B6;padding-top:18px}
+.hist .k{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.45);letter-spacing:0.26em;color:#B3261E}
+.hist .r{display:flex;gap:14px;padding:7px 0;font-size:calc(var(--body) * 0.7);line-height:1.7;color:#4A4740}
+.hist .r span:first-child{font-family:Georgia,"Times New Roman",serif;color:#8C8778;min-width:66px}
+
+.src{display:inline-block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);
+  color:#7A7568;letter-spacing:0.04em;line-height:1.5;white-space:nowrap}
+.pager{display:flex;align-items:baseline;gap:6px;font-family:Georgia,"Times New Roman",serif;color:#14130F}
+.pager .cur{font-size:calc(var(--body) * 0.62);letter-spacing:-0.01em}
+.pager .sep{font-size:calc(var(--body) * 0.42);color:#B9B3A4}
+.pager .tot{font-size:calc(var(--body) * 0.42);color:#7A7568}
+.pager .track{display:block;width:calc(var(--body) * 2.6);height:2px;background:#DDD7C8;margin-left:10px;
+  position:relative;align-self:center}
+.pager .track i{position:absolute;left:0;top:0;height:2px;background:#B3261E}
+.cont{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.18em;color:#8C8778;
+  text-align:right;margin-top:calc(var(--body) * 0.5)}
+
+
+.page{padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l)}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="title">每日<em>热度</em></div>
+    <div class="datestamp">
+      <div class="big">12.11</div>
+      <div class="small">2026 · 星期五</div>
+    </div>
+  </header>
+  <div class="rule-double"></div>
+  <div class="kicker"><span>今日要闻 · 速读约 60 秒</span><span>丙午年十一月初四</span></div>
+  <section class="lead">
+    <div class="tag">今日头条</div>
+    <h2>中央气象台：12 日至 15 日，山西、山东等地有大到暴雪，河南、湖北局地大暴雪，湖北、湖南、贵州等地有冻雨或冰粒</h2>
+    <div class="srcwrap"><span class="src ">— 中央气象台</span></div>
+  </section>
+  <section class="cols">
+    <div class="item"><span class="no">02</span>
+    <div class="txt"><p>发改委：12 月 10 日 24 时国内成品油价格不作调整，是今年第三次调价搁浅</p><span class="src ">— 发改委</span></div></div><div class="item"><span class="no">03</span>
+    <div class="txt"><p>中央定调明年继续 &quot;国补&quot;，专家称补贴范围有望扩容，家政、养老、文旅都可考虑纳入，不同地区配额可进一步优化</p><span class="src ">— 60s 早报</span></div></div>
+  </section>
+  <div class="tip"><b>今日一签</b>心若向阳无畏悲伤，把日子过成诗，把生活过得热气腾腾，活成自己喜欢的模样。</div>
+  <div class="weather">
+    <span class="city">上海市</span>
+    <span class="temp">10<span class="deg">°</span></span>
+    <span class="meta">多云　东风 3-4<br>日出 06:42　日落 16:52</span>
+    <span class="aqi"><b>33</b>空气质量 优</span>
+  </div>
+  <footer class="foot"><span>数据来源 · 60s 开放 API（github.com/vikiboss/60s）</span><div class="pager">
+    <span class="cur">01</span><span class="sep">/</span><span class="tot">03</span>
+    <span class="track"><i style="width:33%"></i></span>
+  </div></footer>
+</div>
+</body>
+</html>

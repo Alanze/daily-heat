@@ -1,0 +1,25 @@
+{
+  "name": "daily-heat",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "每日热度：抓取 60s 开放 API，按四平台真实规格生成 QQ / 微信 / 小红书 / 抖音 出图与可浏览预览",
+  "scripts": {
+    "fetch": "node src/cli.mjs fetch",
+    "fetch:force": "node src/cli.mjs fetch --force",
+    "cards": "node src/render/build.mjs --only platform",
+    "cards:all": "node src/render/build.mjs",
+    "daily": "node src/cli.mjs fetch && node src/render/build.mjs --only platform",
+    "shots": "node src/render/build.mjs",
+    "check": "node src/check.mjs",
+    "measure": "node src/measure.mjs",
+    "serve": "node src/serve.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

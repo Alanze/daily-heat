@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日热度 · 分发出图预览</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#14130F; --muted:#6E695C; --faint:#9B9585; --line:#E2DDD0;
+  --paper:#FAF9F4; --card:#FFFFFF; --accent:#B3261E;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1420px;margin:0 auto;padding:0 40px 80px}
+
+.top{border-bottom:2px solid var(--ink);padding:34px 0 18px;display:flex;justify-content:space-between;
+  align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-size:38px;letter-spacing:-0.03em;line-height:1}
+.brand em{font-style:normal;color:var(--accent)}
+.sub{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:0.12em}
+.stamp{text-align:right;font-family:Georgia,serif}
+.stamp .d{font-size:32px;line-height:1}
+.stamp .w{margin-top:6px;font-family:"SimHei",sans-serif;font-size:12px;color:var(--muted);letter-spacing:0.16em}
+
+.bar{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:26px}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:14px 22px 12px;
+  font:inherit;font-size:15px;color:var(--muted);cursor:pointer;letter-spacing:0.04em;position:relative;top:1px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab span{display:block;font-size:11px;color:var(--faint);letter-spacing:0.1em;margin-top:4px}
+
+.panel{display:none;padding-top:34px}
+.panel[data-active="true"]{display:grid;grid-template-columns:268px 1fr;gap:44px;align-items:start}
+
+.spec{position:sticky;top:24px}
+.spec h3{font-size:19px;letter-spacing:0.01em;line-height:1.3}
+.spec .sub2{margin-top:6px;font-size:12px;color:var(--faint);letter-spacing:0.06em}
+.spec .ratio{margin-top:16px;font-family:Georgia,serif;font-size:40px;line-height:1;letter-spacing:-0.02em}
+.spec .cap{margin-top:4px;font-size:12px;color:var(--faint);letter-spacing:0.08em}
+.spec dl{margin-top:24px;border-top:1px solid var(--line)}
+.spec dt{font-size:11px;color:var(--faint);letter-spacing:0.16em;margin-top:16px}
+.spec dd{font-size:14px;margin-top:5px;line-height:1.6}
+.spec .note{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;
+  line-height:1.75;color:var(--muted)}
+
+.strip{display:flex;gap:28px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+.shot{flex:0 0 auto;background:none;border:0;padding:0;cursor:zoom-in;text-align:left;font:inherit}
+.shot img{display:block;width:100%;border:1px solid var(--line);background:#fff;
+  box-shadow:0 1px 2px rgba(20,19,15,0.04);transition:box-shadow .18s ease, transform .18s ease}
+.shot:hover img{box-shadow:0 6px 22px rgba(20,19,15,0.10);transform:translateY(-2px)}
+.shot figcaption{margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:0.06em;
+  display:flex;justify-content:space-between;gap:10px}
+.shot figcaption b{font-weight:400;color:var(--ink)}
+.shot figcaption i{font-style:normal;color:var(--faint);font-family:Georgia,serif}
+
+.foot{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;font-size:12px;color:var(--faint);line-height:1.7}
+
+.lightbox{position:fixed;inset:0;background:rgba(20,19,15,0.88);display:none;z-index:50;
+  padding:32px;overflow:auto;cursor:zoom-out}
+.lightbox[data-open="true"]{display:flex;align-items:flex-start;justify-content:center}
+.lightbox img{max-width:100%;height:auto;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+
+@media (max-width:900px){
+  .wrap{padding:0 20px 60px}
+  .panel[data-active="true"]{grid-template-columns:1fr}
+  .spec{position:static}
+  .brand{font-size:28px}
+  .strip{gap:18px}
+  .shot{width:74vw}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">每日<em>热度</em> · 分发出图</div>
+      <div class="sub">一套内容 · 四个平台规格 · 15 条要闻 · 15 张图</div>
+    </div>
+    <div class="stamp">
+      <div class="d">12.11</div>
+      <div class="w">2026 · 星期五</div>
+    </div>
+  </header>
+
+  <nav class="bar" role="tablist"><button class="tab" role="tab" data-tab="wechat" aria-selected="true">微信
+      <span>3:4 · 3 页</span></button><button class="tab" role="tab" data-tab="xhs" aria-selected="false">小红书
+      <span>3:4 · 3 页</span></button><button class="tab" role="tab" data-tab="douyin" aria-selected="false">抖音
+      <span>9:16 · 4 页</span></button><button class="tab" role="tab" data-tab="qq" aria-selected="false">QQ
+      <span>1:1 · 5 页</span></button></nav>
+  <section class="panel" data-active="true" data-panel="wechat">
+    <aside class="spec">
+      <h3>微信</h3>
+      <div class="sub2">公众号图文 / 朋友圈组图</div>
+      <div class="ratio">3:4</div>
+      <div class="cap">1080 × 1440 px</div>
+      <dl>
+        <dt>共 3 页</dt>
+        <dd>15 条全部上版，按实测高度动态分页</dd>
+        <dt>正文</dt>
+        <dd>36px / 行高 1.55</dd>
+        <dt>安全区</dt>
+        <dd>上 60 · 下 48<br>左 68 · 右 68</dd>
+        <dt>来源标注</dt>
+        <dd>每条末尾小字，取自原文署名；无署名时标数据链路</dd>
+      </dl>
+      <div class="note">长图内嵌不变形，适合一次看完</div>
+    </aside>
+    <div class="strip"><button class="shot" data-open="wechat-cover" style="width:310px">
+    <img src="platform-demos/shots/wechat-cover.png" alt="wechat 封面" loading="lazy">
+    <figcaption><b>封面</b><i>310×1440</i></figcaption>
+  </button><button class="shot" data-open="wechat-p2" style="width:310px">
+    <img src="platform-demos/shots/wechat-p2.png" alt="wechat 第 2 页" loading="lazy">
+    <figcaption><b>第 2 页</b><i>310×1440</i></figcaption>
+  </button><button class="shot" data-open="wechat-p3" style="width:310px">
+    <img src="platform-demos/shots/wechat-p3.png" alt="wechat 第 3 页" loading="lazy">
+    <figcaption><b>第 3 页</b><i>310×1440</i></figcaption>
+  </button></div>
+  </section><section class="panel" data-panel="xhs">
+    <aside class="spec">
+      <h3>小红书</h3>
+      <div class="sub2">笔记首图 / 轮播</div>
+      <div class="ratio">3:4</div>
+      <div class="cap">1080 × 1440 px</div>
+      <dl>
+        <dt>共 3 页</dt>
+        <dd>15 条全部上版，按实测高度动态分页</dd>
+        <dt>正文</dt>
+        <dd>36px / 行高 1.55</dd>
+        <dt>安全区</dt>
+        <dd>上 64 · 下 56<br>左 76 · 右 76</dd>
+        <dt>来源标注</dt>
+        <dd>每条末尾小字，取自原文署名；无署名时标数据链路</dd>
+      </dl>
+      <div class="note">轮播首图带钩子，内页逐条展开</div>
+    </aside>
+    <div class="strip"><button class="shot" data-open="xhs-cover" style="width:310px">
+    <img src="platform-demos/shots/xhs-cover.png" alt="xhs 封面" loading="lazy">
+    <figcaption><b>封面</b><i>310×1440</i></figcaption>
+  </button><button class="shot" data-open="xhs-p2" style="width:310px">
+    <img src="platform-demos/shots/xhs-p2.png" alt="xhs 第 2 页" loading="lazy">
+    <figcaption><b>第 2 页</b><i>310×1440</i></figcaption>
+  </button><button class="shot" data-open="xhs-p3" style="width:310px">
+    <img src="platform-demos/shots/xhs-p3.png" alt="xhs 第 3 页" loading="lazy">
+    <figcaption><b>第 3 页</b><i>310×1440</i></figcaption>
+  </button></div>
+  </section><section class="panel" data-panel="douyin">
+    <aside class="spec">
+      <h3>抖音</h3>
+      <div class="sub2">图文模式</div>
+      <div class="ratio">9:16</div>
+      <div class="cap">1080 × 1920 px</div>
+      <dl>
+        <dt>共 4 页</dt>
+        <dd>15 条全部上版，按实测高度动态分页</dd>
+        <dt>正文</dt>
+        <dd>44px / 行高 1.55</dd>
+        <dt>安全区</dt>
+        <dd>上 180 · 下 340<br>左 72 · 右 170</dd>
+        <dt>来源标注</dt>
+        <dd>每条末尾小字，取自原文署名；无署名时标数据链路</dd>
+      </dl>
+      <div class="note">字号放大一档，单屏三条不抢注意力</div>
+    </aside>
+    <div class="strip"><button class="shot" data-open="douyin-cover" style="width:270px">
+    <img src="platform-demos/shots/douyin-cover.png" alt="douyin 封面" loading="lazy">
+    <figcaption><b>封面</b><i>270×1920</i></figcaption>
+  </button><button class="shot" data-open="douyin-p2" style="width:270px">
+    <img src="platform-demos/shots/douyin-p2.png" alt="douyin 第 2 页" loading="lazy">
+    <figcaption><b>第 2 页</b><i>270×1920</i></figcaption>
+  </button><button class="shot" data-open="douyin-p3" style="width:270px">
+    <img src="platform-demos/shots/douyin-p3.png" alt="douyin 第 3 页" loading="lazy">
+    <figcaption><b>第 3 页</b><i>270×1920</i></figcaption>
+  </button><button class="shot" data-open="douyin-p4" style="width:270px">
+    <img src="platform-demos/shots/douyin-p4.png" alt="douyin 第 4 页" loading="lazy">
+    <figcaption><b>第 4 页</b><i>270×1920</i></figcaption>
+  </button></div>
+  </section><section class="panel" data-panel="qq">
+    <aside class="spec">
+      <h3>QQ</h3>
+      <div class="sub2">群分享卡片</div>
+      <div class="ratio">1:1</div>
+      <div class="cap">1080 × 1080 px</div>
+      <dl>
+        <dt>共 5 页</dt>
+        <dd>15 条全部上版，按实测高度动态分页</dd>
+        <dt>正文</dt>
+        <dd>42px / 行高 1.55</dd>
+        <dt>安全区</dt>
+        <dd>上 64 · 下 56<br>左 72 · 右 72</dd>
+        <dt>来源标注</dt>
+        <dd>每条末尾小字，取自原文署名；无署名时标数据链路</dd>
+      </dl>
+      <div class="note">缩到 200px 宽仍要认得出标题</div>
+    </aside>
+    <div class="strip"><button class="shot" data-open="qq-cover" style="width:340px">
+    <img src="platform-demos/shots/qq-cover.png" alt="qq 封面" loading="lazy">
+    <figcaption><b>封面</b><i>340×1080</i></figcaption>
+  </button><button class="shot" data-open="qq-p2" style="width:340px">
+    <img src="platform-demos/shots/qq-p2.png" alt="qq 第 2 页" loading="lazy">
+    <figcaption><b>第 2 页</b><i>340×1080</i></figcaption>
+  </button><button class="shot" data-open="qq-p3" style="width:340px">
+    <img src="platform-demos/shots/qq-p3.png" alt="qq 第 3 页" loading="lazy">
+    <figcaption><b>第 3 页</b><i>340×1080</i></figcaption>
+  </button><button class="shot" data-open="qq-p4" style="width:340px">
+    <img src="platform-demos/shots/qq-p4.png" alt="qq 第 4 页" loading="lazy">
+    <figcaption><b>第 4 页</b><i>340×1080</i></figcaption>
+  </button><button class="shot" data-open="qq-p5" style="width:340px">
+    <img src="platform-demos/shots/qq-p5.png" alt="qq 第 5 页" loading="lazy">
+    <figcaption><b>第 5 页</b><i>340×1080</i></figcaption>
+  </button></div>
+  </section>
+
+  <footer class="foot">
+    <span>正文与热榜来自 60s 开放 API（github.com/vikiboss/60s）；每条来源为原文署名，无署名时标数据链路</span>
+    <span>页面高度按浏览器实测像素分页 · 点图查看原尺寸</span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lb" data-open="false"><img alt=""></div>
+
+<script>
+const tabs = [...document.querySelectorAll('.tab')]
+const panels = [...document.querySelectorAll('.panel')]
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)))
+    panels.forEach((p) => {
+      p.dataset.active = String(p.dataset.panel === tab.dataset.tab)
+    })
+  })
+})
+const lb = document.getElementById('lb')
+const lbImg = lb.querySelector('img')
+document.querySelectorAll('.shot').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    lbImg.src = btn.querySelector('img').src
+    lb.dataset.open = 'true'
+  })
+})
+lb.addEventListener('click', () => (lb.dataset.open = 'false'))
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') lb.dataset.open = 'false'
+})
+</script>
+</body>
+</html>

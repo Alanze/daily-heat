@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>今日简报 · 热榜</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1440px;overflow:hidden;background:#fff}
+  body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  img{display:block}
+  
+.page{width:1080px;height:1440px;background:#0A0C0E;color:#EDEBE6;padding:56px 64px 44px;display:flex;flex-direction:column;
+  font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.num{font-family:Consolas,"SF Mono",monospace;font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.brand{font-size:40px;letter-spacing:0.02em}
+.brand i{font-style:normal;color:#FFC24A}
+.sub{margin-top:12px;font-size:19px;color:#7A8085;letter-spacing:0.08em}
+.temp{text-align:right}
+.temp .v{font-size:92px;line-height:0.86;letter-spacing:-0.04em;color:#EDEBE6}
+.temp .v span{font-size:56px;color:#FFC24A;margin-left:4px}
+.temp .c{margin-top:14px;font-size:20px;color:#7A8085;letter-spacing:0.06em}
+.hr{height:1px;background:#22262B;margin:30px 0 0}
+.lead{margin-top:30px}
+.k{font-size:17px;color:#FFC24A;letter-spacing:0.2em}
+.lead p{margin-top:16px;font-size:40px;line-height:1.5;font-weight:400}
+.stats{display:flex;gap:0;margin-top:36px;border-top:1px solid #22262B}
+.stat{flex:1;padding:22px 0 0;border-right:1px solid #22262B}
+.stat:last-child{border-right:0;padding-left:0}
+.stat:not(:first-child){padding-left:26px}
+.stat .n{font-size:46px;line-height:1;letter-spacing:-0.02em}
+.stat .n small{font-size:20px;color:#7A8085;margin-left:6px;letter-spacing:0}
+.stat .l{margin-top:12px;font-size:17px;color:#7A8085;letter-spacing:0.12em}
+.stat .n em{font-style:normal;color:#FFC24A}
+.bars{margin-top:34px}
+.bars .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #22262B;padding-bottom:12px}
+.bars .head b{font-size:26px;font-weight:400;letter-spacing:0.04em}
+.bars .head span{font-size:17px;color:#7A8085;letter-spacing:0.1em}
+.bar{display:flex;align-items:center;gap:18px;padding:13px 0}
+.bar .r{width:26px;font-size:16px;color:#5E646A;flex:none}
+.bar .t{flex:1;min-width:0}
+.bar .t p{font-size:26px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{margin-top:8px;height:6px;background:#1A1E22}
+.bar .track i{display:block;height:6px;background:#FFC24A}
+.bar .v{width:76px;text-align:right;font-size:16px;color:#7A8085;flex:none}
+.prog{margin-top:28px;border-top:1px solid #22262B;padding-top:22px}
+.prog .row{display:flex;justify-content:space-between;font-size:17px;color:#7A8085;letter-spacing:0.1em}
+.prog .track{margin-top:12px;height:10px;background:#1A1E22}
+.prog .track i{display:block;height:10px;background:#3A4048}
+.prog .track i.hot{background:#FFC24A}
+.quote{margin-top:26px;font-size:22px;line-height:1.7;color:#8E949A;padding-top:24px}
+.foot{margin-top:auto;padding-top:18px;font-size:14px;color:#4E5459;letter-spacing:0.08em;display:flex;justify-content:space-between}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div>
+      <div class="brand">全网<i>热榜</i></div>
+      <div class="sub">12 月 11 日 · 星期五</div>
+    </div>
+    <div class="temp">
+      <div class="v num" style="font-size:64px">4</div>
+      <div class="c">个平台</div>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <div class="bars" style="display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-content:start;margin-top:8px">
+    <div style="margin-top:26px">
+      <div class="head"><b>微博</b><span class="num">10</span></div>
+      <div class="bar">
+      <div class="r num">01</div>
+      <div class="t"><p>闪婚后丈夫发现妻子患精神分裂症</p><div class="track"><i style="width:100%"></i></div></div>
+      <div class="v num">111万</div>
+    </div><div class="bar">
+      <div class="r num">02</div>
+      <div class="t"><p>网友喊话茶百道下架苹果糖</p><div class="track"><i style="width:72%"></i></div></div>
+      <div class="v num">82万</div>
+    </div><div class="bar">
+      <div class="r num">03</div>
+      <div class="t"><p>2026何以中国理想都城</p><div class="track"><i style="width:55%"></i></div></div>
+      <div class="v num">65万</div>
+    </div><div class="bar">
+      <div class="r num">04</div>
+      <div class="t"><p>娄底南站一女子衣服被夹遭高铁拖行</p><div class="track"><i style="width:25%"></i></div></div>
+      <div class="v num">34万</div>
+    </div><div class="bar">
+      <div class="r num">05</div>
+      <div class="t"><p>波司登多平台已搜不到谷爱凌相关</p><div class="track"><i style="width:24%"></i></div></div>
+      <div class="v num">33万</div>
+    </div>
+    </div><div style="margin-top:26px">
+      <div class="head"><b>知乎</b><span class="num">10</span></div>
+      <div class="bar">
+      <div class="r num">01</div>
+      <div class="t"><p>如何评价OpenAI 发布的 GPT-6.3 Astra？</p><div class="track"><i style="width:100%"></i></div></div>
+      <div class="v num"></div>
+    </div><div class="bar">
+      <div class="r num">02</div>
+      <div class="t"><p>B站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？</p><div class="track"><i style="width:84%"></i></div></div>
+      <div class="v num"></div>
+    </div><div class="bar">
+      <div class="r num">03</div>
+      <div class="t"><p>纽约游民入室杀害62岁华裔妇女，为何纽约作为世界级城市，接连被曝出极为恶劣的针对华裔暴力事件？</p><div class="track"><i style="width:68%"></i></div></div>
+      <div class="v num"></div>
+    </div><div class="bar">
+      <div class="r num">04</div>
+      <div class="t"><p>女子雨夜驾车在高速上逆行近 50 公里，车速飙至 136 km/h，最终获刑三年，如何从法律角度解读？</p><div class="track"><i style="width:52%"></i></div></div>
+      <div class="v num"></div>
+    </div><div class="bar">
+      <div class="r num">05</div>
+      <div class="t"><p>王力宏将把本周演唱会收益捐给梁杰财家人，谷爱凌捐款超11万美元，公众人物这样的声援能带来哪些影响？</p><div class="track"><i style="width:36%"></i></div></div>
+      <div class="v num"></div>
+    </div>
+    </div><div style="margin-top:26px">
+      <div class="head"><b>哔哩哔哩</b><span class="num">10</span></div>
+      <div class="bar">
+      <div class="r num">01</div>
+      <div class="t"><p>2026年度热梗盲盒上线</p><div class="track"><i style="width:100%"></i></div></div>
+      <div class="v num"></div>
+    </div><div class="bar">
+      <div class="r num">02</div>
+      <div class="t"><p>OpenAI 正式发布 GPT-6.3</p><div class="track"><i style="width:84%"></i></div></div>
+      <div class="v num"></div>
+    </div><div class="bar">
+      <div class="r num">03</div>
+      <div class="t"><p>绿龙止步Major八强</p><div class="track"><i style="width:68%"></i></div></div>
+      <div class="v num"></div>
+    </div><div class="bar">
+      <div class="r num">04</div>
+      <div class="t"><p>今年冬天为何这么湿</p><div class="track"><i style="width:52%"></i></div></div>
+      <div class="v num"></div>
+    </div><div class="bar">
+      <div class="r num">05</div>
+      <div class="t"><p>羊年拜年纪预约正式启动</p><div class="track"><i style="width:36%"></i></div></div>
+      <div class="v num"></div>
+    </div>
+    </div><div style="margin-top:26px">
+      <div class="head"><b>抖音</b><span class="num">10</span></div>
+      <div class="bar">
+      <div class="r num">01</div>
+      <div class="t"><p>习近平将赴美出席G20峰会</p><div class="track"><i style="width:100%"></i></div></div>
+      <div class="v num">1133万</div>
+    </div><div class="bar">
+      <div class="r num">02</div>
+      <div class="t"><p>第十六届中国航展</p><div class="track"><i style="width:95%"></i></div></div>
+      <div class="v num">1122万</div>
+    </div><div class="bar">
+      <div class="r num">03</div>
+      <div class="t"><p>金砖国家治国理政研讨会举办</p><div class="track"><i style="width:93%"></i></div></div>
+      <div class="v num">1115万</div>
+    </div><div class="bar">
+      <div class="r num">04</div>
+      <div class="t"><p>四六级作文预测</p><div class="track"><i style="width:93%"></i></div></div>
+      <div class="v num">1114万</div>
+    </div><div class="bar">
+      <div class="r num">05</div>
+      <div class="t"><p>AG战胜VIT晋级决赛</p><div class="track"><i style="width:69%"></i></div></div>
+      <div class="v num">1054万</div>
+    </div>
+    </div>
+  </div>
+  <div class="prog">
+    <div class="row"><span>今年已过</span><span class="num">346 / 365 天</span></div>
+    <div class="track"><i style="width:95%"></i></div>
+  </div>
+  <div class="foot"><span>数据来源 · 60s 开放 API（github.com/vikiboss/60s）</span><span>第 2 页</span></div>
+</div>
+</body>
+</html>

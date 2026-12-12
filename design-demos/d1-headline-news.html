@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-platform="d1">
+<head>
+<meta charset="utf-8">
+<title>每日热度 · 内页</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+  --body:36px;
+  --pad-t:64px;
+  --pad-r:72px;
+  --pad-b:52px;
+  --pad-l:72px;}
+  html,body{width:1080px;height:1440px;overflow:hidden;background:#fff}
+  body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  img{display:block}
+  
+.page{width:100%;height:100%;background:#FAF9F4;color:#14130F;
+  padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);display:flex;flex-direction:column;
+  font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif}
+.masthead{display:flex;justify-content:space-between;align-items:flex-start}
+.title{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 2.78);line-height:0.94;letter-spacing:-0.05em}
+.title em{font-style:normal;color:#B3261E}
+.datestamp{text-align:right;font-family:Georgia,"Times New Roman",serif;padding-top:6px}
+.datestamp .big{font-size:calc(var(--body) * 1.67);line-height:1;letter-spacing:-0.02em}
+.datestamp .small{margin-top:12px;font-size:calc(var(--body) * 0.53);letter-spacing:0.16em;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#4A4740}
+.rule-double{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:28px}
+.kicker{display:flex;justify-content:space-between;font-size:calc(var(--body) * 0.53);letter-spacing:0.06em;color:#4A4740;
+  margin-top:16px;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.lead{margin-top:24px;padding-top:20px;border-top:1px solid #C9C4B6}
+.lead .tag{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.53);letter-spacing:0.34em;color:#B3261E}
+.lead h2{margin-top:14px;font-size:calc(var(--body) * 1.22);line-height:1.46;font-weight:400;letter-spacing:0.005em}
+.lead .srcwrap{margin-top:10px}
+.cols{display:block;margin-top:26px;border-top:1px solid #C9C4B6;padding-top:6px}
+.item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid #E2DDD0}
+.item:first-child{padding-top:0}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.47);color:#B3261E;min-width:28px;padding-top:9px}
+.item .txt{flex:1}
+.item p{font-size:var(--body);line-height:1.56}
+.item .src{margin-top:8px}
+.tip{margin-top:auto;padding:8px 0 18px 22px;border-left:2px solid #DDD7C8;font-family:"KaiTi","STKaiti",serif;
+  font-size:calc(var(--body) * 0.78);line-height:1.62;color:#4A4740}
+  font-size:calc(var(--body) * 0.78);line-height:1.62;color:#4A4740}
+.tip b{display:block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.47);font-weight:400;
+  letter-spacing:0.3em;color:#B3261E;margin-bottom:8px}
+.weather{margin-top:18px;border-top:2px solid #14130F;padding-top:14px;display:flex;align-items:baseline;gap:34px;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.weather .city{font-size:calc(var(--body) * 0.89)}
+.weather .temp{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 1.5);line-height:1;letter-spacing:-0.02em}
+.weather .deg{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.7);vertical-align:baseline;margin-left:3px}
+.weather .meta{font-size:calc(var(--body) * 0.55);color:#4A4740;letter-spacing:0.04em;line-height:1.7}
+.weather .aqi{margin-left:auto;text-align:right;font-size:calc(var(--body) * 0.5);color:#4A4740;letter-spacing:0.04em}
+.weather .aqi b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:var(--body);color:#14130F;font-weight:400}
+.foot{margin-top:16px;font-size:calc(var(--body) * 0.42);color:#8C8778;letter-spacing:0.05em;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;display:flex;justify-content:space-between;align-items:flex-end}
+.sect{margin-top:26px;border-top:2px solid #14130F;padding-top:14px;display:flex;align-items:baseline;
+  justify-content:space-between;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.sect b{font-size:calc(var(--body) * 0.94);font-weight:400;letter-spacing:-0.01em}
+.sect span{font-size:calc(var(--body) * 0.5);color:#4A4740;letter-spacing:0.1em}
+.list{margin-top:14px}
+.list .row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #E2DDD0}
+.list .row:last-child{border-bottom:0}
+.list .n{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.45);color:#B3261E;min-width:26px;padding-top:8px}
+.list .body{flex:1}
+.list .t{font-size:var(--body);line-height:1.52;display:block}
+.list .src{margin-top:7px}
+.hotgrid{columns:2;column-gap:46px;margin-top:10px}
+.hotcol{break-inside:avoid;display:inline-block;width:100%;margin-top:24px}
+.hotcol .h{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.72);letter-spacing:0.1em;display:flex;
+  justify-content:space-between;align-items:baseline;border-top:1px solid #C9C4B6;padding-top:14px}
+.hotcol .h span{font-size:calc(var(--body) * 0.42);color:#8C8778;letter-spacing:0.14em}
+.hotcol .r{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #EDE8DC}
+.hotcol .r:last-child{border-bottom:0}
+.hotcol .r i{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.4);color:#B3261E;font-style:normal;
+  min-width:20px;padding-top:6px}
+.hotcol .r p{font-size:calc(var(--body) * 0.7);line-height:1.5}
+.hist{margin-top:auto;border-top:1px solid #C9C4B6;padding-top:18px}
+.hist .k{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.45);letter-spacing:0.26em;color:#B3261E}
+.hist .r{display:flex;gap:14px;padding:7px 0;font-size:calc(var(--body) * 0.7);line-height:1.7;color:#4A4740}
+.hist .r span:first-child{font-family:Georgia,"Times New Roman",serif;color:#8C8778;min-width:66px}
+
+.src{display:inline-block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);
+  color:#7A7568;letter-spacing:0.04em;line-height:1.5;white-space:nowrap}
+.pager{display:flex;align-items:baseline;gap:6px;font-family:Georgia,"Times New Roman",serif;color:#14130F}
+.pager .cur{font-size:calc(var(--body) * 0.62);letter-spacing:-0.01em}
+.pager .sep{font-size:calc(var(--body) * 0.42);color:#B9B3A4}
+.pager .tot{font-size:calc(var(--body) * 0.42);color:#7A7568}
+.pager .track{display:block;width:calc(var(--body) * 2.6);height:2px;background:#DDD7C8;margin-left:10px;
+  position:relative;align-self:center}
+.pager .track i{position:absolute;left:0;top:0;height:2px;background:#B3261E}
+.cont{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.18em;color:#8C8778;
+  text-align:right;margin-top:calc(var(--body) * 0.5)}
+
+
+.page{padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l)}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="title" style="font-size:calc(var(--body) * 1.78)">今<span style="color:#B3261E">日</span>续报</div>
+    <div class="datestamp"><div class="big" style="font-size:calc(var(--body) * 1.11)">12.11</div>
+      <div class="small">星期五 · 早报</div></div>
+  </header>
+  <div class="rule-double"></div>
+  <div class="sect"><b>第 4 — 8 条</b><span>每条末行为来源</span></div>
+  <div class="list">
+    <div class="row"><span class="n">04</span>
+      <div class="body"><span class="t">中央明确明年继续提高城乡居民和退休人员养老金，提高劳动报酬和居民收入 “两个比重”</span><span class="src ">— 60s 早报</span></div></div><div class="row"><span class="n">05</span>
+      <div class="body"><span class="t">中汽协：前 11 个月我国汽车出口量首次突破 1000 万辆，其中新能源汽车出口占比过半</span><span class="src ">— 中汽协</span></div></div><div class="row"><span class="n">06</span>
+      <div class="body"><span class="t">中疾控：流感病毒检测阳性率低于去年同期，全国未发现新发传染病</span><span class="src ">— 中疾控</span></div></div><div class="row"><span class="n">07</span>
+      <div class="body"><span class="t">女子列车上霸座自称 “养 128 个人”，西安铁警通报：系无业人员，已行拘</span><span class="src ">— 60s 早报</span></div></div><div class="row"><span class="n">08</span>
+      <div class="body"><span class="t">DeepSeek 拟以约 2500 亿美元估值在上海科创板 IPO，计划明年 2 月初提交申请</span><span class="src ">— 60s 早报</span></div></div>
+  </div>
+  <div class="hist">
+    <div class="k">历史上的今天</div>
+    <div style="margin-top:10px"><div class="r"><span>1642</span><span>荷兰航海家亚伯·塔斯曼发现新西兰</span></div><div class="r"><span>1821</span><span>法国著名作家居斯塔夫·福楼拜出生</span></div><div class="r"><span>1863</span><span>挪威印象派画家爱德华·蒙克出生</span></div></div>
+  </div>
+  <footer class="foot"><span>抓取于 08:50</span><div class="pager">
+    <span class="cur">02</span><span class="sep">/</span><span class="tot">04</span>
+    <span class="track"><i style="width:50%"></i></span>
+  </div></footer>
+</div>
+</body>
+</html>

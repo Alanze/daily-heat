@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-platform="qq">
+<head>
+<meta charset="utf-8">
+<title>QQ · 第 3 页</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+  --body:42px;
+  --pad-t:64px;
+  --pad-r:72px;
+  --pad-b:56px;
+  --pad-l:72px;}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:#fff}
+  body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  img{display:block}
+  
+.page{width:100%;height:100%;display:flex;flex-direction:column;color:#14130F;background:var(--paper);
+  padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.brand{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.16);letter-spacing:-0.02em;line-height:1}
+.brand em{font-style:normal;color:var(--accent)}
+.stamp{text-align:right;font-family:Georgia,"Times New Roman",serif}
+.stamp .d{font-size:calc(var(--body) * 1.5);line-height:1;letter-spacing:-0.02em}
+.stamp .w{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.44);letter-spacing:0.14em;color:#5B574C;margin-top:8px}
+.rule{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:calc(var(--body) * 0.62)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--body) * 0.4);
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);letter-spacing:0.1em;color:#5B574C}
+.label{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.32em;color:var(--accent);
+  margin-top:calc(var(--body) * 0.7)}
+.lead{margin-top:calc(var(--body) * 0.36);font-size:calc(var(--body) * 1.2);line-height:1.45;font-weight:400;
+  letter-spacing:0.004em}
+.items{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:calc(var(--body) * 0.8);
+  border-top:1px solid var(--hair);padding-top:calc(var(--body) * 0.2)}
+.item{display:flex;gap:calc(var(--body) * 0.42);padding:calc(var(--body) * 0.34) 0}
+.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.48);color:var(--accent);
+  min-width:calc(var(--body) * 0.78);padding-top:calc(var(--body) * 0.2);letter-spacing:0.02em}
+.item .txt{flex:1}
+.item p{font-size:var(--body);line-height:1.55;line-break:strict}
+.item .src{margin-top:calc(var(--body) * 0.16)}
+.strip{margin-top:calc(var(--body) * 0.6);border-top:2px solid #14130F;padding-top:calc(var(--body) * 0.34);
+  display:flex;align-items:baseline;gap:calc(var(--body) * 0.7);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.strip .city{font-size:calc(var(--body) * 0.72)}
+.strip .temp{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 1.24);line-height:1}
+.strip .deg{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:0.42em;vertical-align:super;line-height:0;margin-left:2px}
+.strip .cond{font-size:calc(var(--body) * 0.46);color:#5B574C;letter-spacing:0.03em;line-height:1.6}
+.strip .aqi{margin-left:auto;text-align:right;font-size:calc(var(--body) * 0.42);color:#5B574C;letter-spacing:0.03em}
+.strip .aqi b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.82);color:#14130F;font-weight:400}
+.foot{margin-top:calc(var(--body) * 0.46);display:flex;justify-content:space-between;align-items:flex-end;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.4);color:#8B8577;letter-spacing:0.04em}
+.foot .spec{opacity:0.8}
+
+.src{display:inline-block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);
+  color:#7A7568;letter-spacing:0.04em;line-height:1.5;white-space:nowrap}
+.pager{display:flex;align-items:baseline;gap:6px;font-family:Georgia,"Times New Roman",serif;color:#14130F}
+.pager .cur{font-size:calc(var(--body) * 0.62);letter-spacing:-0.01em}
+.pager .sep{font-size:calc(var(--body) * 0.42);color:#B9B3A4}
+.pager .tot{font-size:calc(var(--body) * 0.42);color:#7A7568}
+.pager .track{display:block;width:calc(var(--body) * 2.6);height:2px;background:#DDD7C8;margin-left:10px;
+  position:relative;align-self:center}
+.pager .track i{position:absolute;left:0;top:0;height:2px;background:#B3261E}
+.cont{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.18em;color:#8C8778;
+  text-align:right;margin-top:calc(var(--body) * 0.5)}
+
+
+:root{--paper:#FFFFFF;--accent:#0768A8;--hair:#DCE2EE}
+.page{padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l)}
+
+.head{align-items:center}
+.brand{font-size:calc(var(--body) * 1.5)}
+.lead{font-size:calc(var(--body) * 1.1);line-height:1.38}
+.item p{line-height:1.46}
+.label{margin-top:calc(var(--body) * 0.5)}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div class="brand">每日<em>热度</em></div>
+    <div class="stamp"><div class="d">12.11</div><div class="w">五</div></div>
+  </div>
+  <div class="rule"></div>
+  <div class="meta"><span>今日要闻</span><span>第 7 — 9 条</span></div>
+  
+  <div class="items" style="margin-top:calc(var(--body) * 0.5);border-top:0;">
+    <div class="item"><span class="no">07</span>
+    <div class="txt"><p>女子列车上霸座自称 “养 128 个人”，西安铁警通报：系无业人员，已行拘</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">08</span>
+    <div class="txt"><p>DeepSeek 拟以约 2500 亿美元估值在上海科创板 IPO，计划明年 2 月初提交申请</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">09</span>
+    <div class="txt"><p>我国科学家完成星际空间三维 “CT” 扫描，刷新银河系结构认知</p><span class="src ">— 60s 早报</span></div></div>
+  </div>
+  
+  <footer class="foot">
+    <span>数据来源 · 60s 开放 API</span>
+    <span>第 3 页 / 共 5 页</span>
+  </footer>
+</div>
+</body>
+</html>

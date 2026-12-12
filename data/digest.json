@@ -1,0 +1,583 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-12T01:07:06.995Z",
+    "date": "2026-12-11",
+    "weekday": "星期五",
+    "lunar": "丙午年十一月初四",
+    "city": "上海",
+    "attribution": "正文与热榜均来自 60s 开放 API；每条来源为原文署名或热榜交叉命中结果",
+    "sources": {
+      "brief": "network",
+      "weather": "network",
+      "history": "fresh",
+      "moyu": "fresh",
+      "weibo": "network",
+      "zhihu": "network",
+      "bili": "network",
+      "douyin": "network"
+    }
+  },
+  "brief": {
+    "date": "2026-12-11",
+    "weekday": "星期五",
+    "lunar": "丙午年十一月初四",
+    "tip": "心若向阳无畏悲伤，把日子过成诗，把生活过得热气腾腾，活成自己喜欢的模样。",
+    "news": [
+      {
+        "index": 1,
+        "text": "中央气象台：12 日至 15 日，山西、山东等地有大到暴雪，河南、湖北局地大暴雪，湖北、湖南、贵州等地有冻雨或冰粒",
+        "issuer": "中央气象台",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "中央气象台",
+        "sourceKind": "issuer"
+      },
+      {
+        "index": 2,
+        "text": "发改委：12 月 10 日 24 时国内成品油价格不作调整，是今年第三次调价搁浅",
+        "issuer": "发改委",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "发改委",
+        "sourceKind": "issuer"
+      },
+      {
+        "index": 3,
+        "text": "中央定调明年继续 \"国补\"，专家称补贴范围有望扩容，家政、养老、文旅都可考虑纳入，不同地区配额可进一步优化",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 4,
+        "text": "中央明确明年继续提高城乡居民和退休人员养老金，提高劳动报酬和居民收入 “两个比重”",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 5,
+        "text": "中汽协：前 11 个月我国汽车出口量首次突破 1000 万辆，其中新能源汽车出口占比过半",
+        "issuer": "中汽协",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "中汽协",
+        "sourceKind": "issuer"
+      },
+      {
+        "index": 6,
+        "text": "中疾控：流感病毒检测阳性率低于去年同期，全国未发现新发传染病",
+        "issuer": "中疾控",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "中疾控",
+        "sourceKind": "issuer"
+      },
+      {
+        "index": 7,
+        "text": "女子列车上霸座自称 “养 128 个人”，西安铁警通报：系无业人员，已行拘",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 8,
+        "text": "DeepSeek 拟以约 2500 亿美元估值在上海科创板 IPO，计划明年 2 月初提交申请",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 9,
+        "text": "我国科学家完成星际空间三维 “CT” 扫描，刷新银河系结构认知",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 10,
+        "text": "中国加入世贸组织 25 周年，商务部：中国经济总量增长 11 倍多，从世界第六上升到第二位",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 11,
+        "text": "英国气象局预测：2027 年 “极有可能” 成为全球有记录以来最热的一年",
+        "issuer": "英国气象局",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "英国气象局",
+        "sourceKind": "issuer"
+      },
+      {
+        "index": 12,
+        "text": "高市被列为《福布斯》“全球最具影响力女性” 榜首，欧盟冯德莱恩第二，意总理第三",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 13,
+        "text": "美联储如期加息 25 个基点，点阵图预计明年或再加息两次",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 14,
+        "text": "黄仁勋基本年薪降至 1 美元，丧失价值上亿美元期权；英伟达临时 CEO 任职 11 天，报酬达 2025 万美元",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      },
+      {
+        "index": 15,
+        "text": "美国众议院通过法案，限制在职总统、副总统等新购入个股；特朗普名下账户 9 月被披露 751 笔证券交易，2025 年超 2.1 万笔",
+        "issuer": "",
+        "platform": "",
+        "rank": 0,
+        "sourceText": "60s 早报",
+        "sourceKind": "feed"
+      }
+    ],
+    "image": "https://cdn.jsdmirror.com/gh/vikiboss/60s-static-host@main/static/images/2026-12-11.png",
+    "cacheState": "network",
+    "fetchedAt": 1797037625116
+  },
+  "weather": {
+    "city": "上海市",
+    "condition": "多云",
+    "temperature": 10,
+    "humidity": 68,
+    "wind": "东北风 3-4",
+    "aqi": 33,
+    "quality": "优",
+    "sunrise": "06:42",
+    "sunset": "16:52",
+    "cacheState": "network"
+  },
+  "hot": [
+    {
+      "key": "weibo",
+      "label": "微博",
+      "short": "微博",
+      "items": [
+        {
+          "rank": 1,
+          "title": "闪婚后丈夫发现妻子患精神分裂症",
+          "hot": "111万",
+          "hotRaw": 1107020,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E9%97%AA%E5%A9%9A%E5%90%8E%E4%B8%88%E5%A4%AB%E5%8F%91%E7%8E%B0%E5%A6%BB%E5%AD%90%E6%82%A3%E7%B2%BE%E7%A5%9E%E5%88%86%E8%A3%82%E7%97%87"
+        },
+        {
+          "rank": 2,
+          "title": "网友喊话茶百道下架苹果糖",
+          "hot": "82万",
+          "hotRaw": 824006,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E7%BD%91%E5%8F%8B%E5%96%8A%E8%AF%9D%E8%8C%B6%E7%99%BE%E9%81%93%E4%B8%8B%E6%9E%B6%E8%8B%B9%E6%9E%9C%E7%B3%96"
+        },
+        {
+          "rank": 3,
+          "title": "2026何以中国理想都城",
+          "hot": "65万",
+          "hotRaw": 653000,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=2026%E4%BD%95%E4%BB%A5%E4%B8%AD%E5%9B%BD%E7%90%86%E6%83%B3%E9%83%BD%E5%9F%8E"
+        },
+        {
+          "rank": 4,
+          "title": "波司登多平台已搜不到谷爱凌相关",
+          "hot": "43万",
+          "hotRaw": 431768,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E6%B3%A2%E5%8F%B8%E7%99%BB%E5%A4%9A%E5%B9%B3%E5%8F%B0%E5%B7%B2%E6%90%9C%E4%B8%8D%E5%88%B0%E8%B0%B7%E7%88%B1%E5%87%8C%E7%9B%B8%E5%85%B3"
+        },
+        {
+          "rank": 5,
+          "title": "娄底南站一女子衣服被夹遭高铁拖行",
+          "hot": "37万",
+          "hotRaw": 368606,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E5%A8%84%E5%BA%95%E5%8D%97%E7%AB%99%E4%B8%80%E5%A5%B3%E5%AD%90%E8%A1%A3%E6%9C%8D%E8%A2%AB%E5%A4%B9%E9%81%AD%E9%AB%98%E9%93%81%E6%8B%96%E8%A1%8C"
+        },
+        {
+          "rank": 6,
+          "title": "很少发烧的人是免疫力好还是差",
+          "hot": "37万",
+          "hotRaw": 368590,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E5%BE%88%E5%B0%91%E5%8F%91%E7%83%A7%E7%9A%84%E4%BA%BA%E6%98%AF%E5%85%8D%E7%96%AB%E5%8A%9B%E5%A5%BD%E8%BF%98%E6%98%AF%E5%B7%AE"
+        },
+        {
+          "rank": 7,
+          "title": "谷江山结婚为啥会引起这么大轰动",
+          "hot": "35万",
+          "hotRaw": 345206,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E8%B0%B7%E6%B1%9F%E5%B1%B1%E7%BB%93%E5%A9%9A%E4%B8%BA%E5%95%A5%E4%BC%9A%E5%BC%95%E8%B5%B7%E8%BF%99%E4%B9%88%E5%A4%A7%E8%BD%B0%E5%8A%A8"
+        },
+        {
+          "rank": 8,
+          "title": "六级",
+          "hot": "31万",
+          "hotRaw": 305633,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7"
+        },
+        {
+          "rank": 9,
+          "title": "网友总结近十年真爆剧",
+          "hot": "23万",
+          "hotRaw": 225362,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E7%BD%91%E5%8F%8B%E6%80%BB%E7%BB%93%E8%BF%91%E5%8D%81%E5%B9%B4%E7%9C%9F%E7%88%86%E5%89%A7"
+        },
+        {
+          "rank": 10,
+          "title": "喜人奇妙夜3反馈",
+          "hot": "22万",
+          "hotRaw": 218245,
+          "cover": "",
+          "link": "https://s.weibo.com/weibo?q=%E5%96%9C%E4%BA%BA%E5%A5%87%E5%A6%99%E5%A4%9C3%E5%8F%8D%E9%A6%88"
+        }
+      ],
+      "cacheState": "network",
+      "fetchedAt": 1797037626344
+    },
+    {
+      "key": "zhihu",
+      "label": "知乎",
+      "short": "知乎",
+      "items": [
+        {
+          "rank": 1,
+          "title": "如何评价OpenAI 发布的 GPT-6.3 Astra？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://pica.zhimg.com/80/v2-8066febf3ea8f500ee23f20e09c89241_1440w.webp?source=1def8aca",
+          "link": "https://www.zhihu.com/question/2114922307508494984"
+        },
+        {
+          "rank": 2,
+          "title": "B站因电诈问题被约谈，被指反诈主体责任落实不力、涉诈风险持续外溢，什么情况？诈骗分子是如何实施诈骗的？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://picx.zhimg.com/v2-27afc773f5e8f595a4b82a6a589c94f1_1440w.jpg",
+          "link": "https://www.zhihu.com/question/2114786999534215368"
+        },
+        {
+          "rank": 3,
+          "title": "网红因质疑老人是假乞丐，喂其三包西梅汁致腹泻并录下全程，该行为需承担哪些责任？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://picx.zhimg.com/80/v2-125c29f82fbfac874829f385e9ced397_1440w.webp?source=1def8aca",
+          "link": "https://www.zhihu.com/question/2114125055009485037"
+        },
+        {
+          "rank": 4,
+          "title": "娄底南站一乘客衣服被夹遭高铁拖行，广铁称其系上错车后强行下车所致，为何车门夹住异物后列车仍能启动？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://picx.zhimg.com/80/v2-d39a8153ce418b30213bfa88eab409fc_1440w.webp?source=1def8aca",
+          "link": "https://www.zhihu.com/question/2114851970754406134"
+        },
+        {
+          "rank": 5,
+          "title": "女子雨夜驾车在高速上逆行近 50 公里，车速飙至 136 km/h，最终获刑三年，如何从法律角度解读？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://pic4.zhimg.com/50/v2-5045e9097e72ba81ccf4979d6f0e8c89_b.jpg",
+          "link": "https://www.zhihu.com/question/2114745933741168027"
+        },
+        {
+          "rank": 6,
+          "title": "王力宏将把本周演唱会收益捐给梁杰财家人，谷爱凌捐款超11万美元，公众人物这样的声援能带来哪些影响？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://picx.zhimg.com/v2-b69fb099ad04d903879836faeea29b9d_1440w.jpg",
+          "link": "https://www.zhihu.com/question/2113929348256359555"
+        },
+        {
+          "rank": 7,
+          "title": "纽约游民入室杀害62岁华裔妇女，为何纽约作为世界级城市，接连被曝出极为恶劣的针对华裔暴力事件？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://pic1.zhimg.com/v2-8346c9c384c36b0e17f6f0b96fd931a3.png",
+          "link": "https://www.zhihu.com/question/2114356895775584847"
+        },
+        {
+          "rank": 8,
+          "title": "鲁比奥被曝 2027 年初可能为参选总统卸任国务卿，如何看待他的选择？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://pic1.zhimg.com/v2-fc30108ba130f489cf2188c69dba0ddc_1440w.jpg",
+          "link": "https://www.zhihu.com/question/2114736280449970937"
+        },
+        {
+          "rank": 9,
+          "title": "如何看待谷歌使用 AI 发布 17.8 亿行 Lean 代码的证明，宣称解决余氏对称 Q 稳定性猜想?",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "https://picx.zhimg.com/80/v2-68e60bfeabc6297b5bc4bc0d8d025826_1440w.webp?source=1def8aca",
+          "link": "https://www.zhihu.com/question/2114312564272382940"
+        },
+        {
+          "rank": 10,
+          "title": "瑞幸前员工反映被开除后因工时未满 600 小时，自费买的工服无法报销，这一规定合理吗？",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://www.zhihu.com/question/2114798773910229572"
+        }
+      ],
+      "cacheState": "network",
+      "fetchedAt": 1797037626974
+    },
+    {
+      "key": "bili",
+      "label": "哔哩哔哩",
+      "short": "B站",
+      "items": [
+        {
+          "rank": 1,
+          "title": "2026年度热梗盲盒上线",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=2026%E5%B9%B4%E5%BA%A6%E7%83%AD%E6%A2%97%E7%9B%B2%E7%9B%92%E4%B8%8A%E7%BA%BF"
+        },
+        {
+          "rank": 2,
+          "title": "IG世界赛纪录片",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=IG%E4%B8%96%E7%95%8C%E8%B5%9B%E7%BA%AA%E5%BD%95%E7%89%87"
+        },
+        {
+          "rank": 3,
+          "title": "羊年拜年纪预约正式启动",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=%E7%BE%8A%E5%B9%B4%E6%8B%9C%E5%B9%B4%E7%BA%AA%E9%A2%84%E7%BA%A6%E6%AD%A3%E5%BC%8F%E5%90%AF%E5%8A%A8"
+        },
+        {
+          "rank": 4,
+          "title": "厉娜许飞餐桌对谈深度复盘",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=%E5%8E%89%E5%A8%9C%E8%AE%B8%E9%A3%9E%E9%A4%90%E6%A1%8C%E5%AF%B9%E8%B0%88%E6%B7%B1%E5%BA%A6%E5%A4%8D%E7%9B%98"
+        },
+        {
+          "rank": 5,
+          "title": "特朗普行政令会影响梁杰财案吗",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=%E7%89%B9%E6%9C%97%E6%99%AE%E8%A1%8C%E6%94%BF%E4%BB%A4%E4%BC%9A%E5%BD%B1%E5%93%8D%E6%A2%81%E6%9D%B0%E8%B4%A2%E6%A1%88%E5%90%97"
+        },
+        {
+          "rank": 6,
+          "title": "以下犯上手势是什么梗",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=%E4%BB%A5%E4%B8%8B%E7%8A%AF%E4%B8%8A%E6%89%8B%E5%8A%BF%E6%98%AF%E4%BB%80%E4%B9%88%E6%A2%97"
+        },
+        {
+          "rank": 7,
+          "title": "今年冬天为何这么湿",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=%E4%BB%8A%E5%B9%B4%E5%86%AC%E5%A4%A9%E4%B8%BA%E4%BD%95%E8%BF%99%E4%B9%88%E6%B9%BF"
+        },
+        {
+          "rank": 8,
+          "title": "如何看热火50分大胜骑士",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=%E5%A6%82%E4%BD%95%E7%9C%8B%E7%83%AD%E7%81%AB50%E5%88%86%E5%A4%A7%E8%83%9C%E9%AA%91%E5%A3%AB"
+        },
+        {
+          "rank": 9,
+          "title": "哪个AI能写出BUG最多的代码",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=%E5%93%AA%E4%B8%AAAI%E8%83%BD%E5%86%99%E5%87%BABUG%E6%9C%80%E5%A4%9A%E7%9A%84%E4%BB%A3%E7%A0%81"
+        },
+        {
+          "rank": 10,
+          "title": "解放西男子徒手攀28楼找前任",
+          "hot": "",
+          "hotRaw": 0,
+          "cover": "",
+          "link": "https://search.bilibili.com/all?keyword=%E8%A7%A3%E6%94%BE%E8%A5%BF%E7%94%B7%E5%AD%90%E5%BE%92%E6%89%8B%E6%94%8028%E6%A5%BC%E6%89%BE%E5%89%8D%E4%BB%BB"
+        }
+      ],
+      "cacheState": "network",
+      "fetchedAt": 1797037626587
+    },
+    {
+      "key": "douyin",
+      "label": "抖音",
+      "short": "抖音",
+      "items": [
+        {
+          "rank": 1,
+          "title": "习近平将赴美出席G20峰会",
+          "hot": "1171万",
+          "hotRaw": 11709321,
+          "cover": "https://p11-sign.douyinpic.com/tos-cn-p-0015/oUPx8EgisI3QaAdhIqBKu3Z9IwOKbIPgABvio~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=LFSy%2Bk1UgS9p09L2kIPopphqO0s%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E8%B5%B4%E7%BE%8E%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A"
+        },
+        {
+          "rank": 2,
+          "title": "第十六届中国航展",
+          "hot": "1159万",
+          "hotRaw": 11593401,
+          "cover": "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-p-0015/owNWPCf1jAa8F725AQFEEPEDWfi63ejEBBCgSQ~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=wxyQjjHjUa9AXXDNvhcnT2MJFp4%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%8A%E4%B8%AD%E5%9B%BD%E8%88%AA%E5%B1%95"
+        },
+        {
+          "rank": 3,
+          "title": "金砖国家治国理政研讨会举办",
+          "hot": "1109万",
+          "hotRaw": 11094346,
+          "cover": "https://p3-sign.douyinpic.com/tos-cn-p-0015/oQpmaA6TpDEVmEIrYGFfABgkDmmXpeI69pDqAT~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=IBgTNjOSBSPp5ycBPwu2%2BfLxA6E%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E9%87%91%E7%A0%96%E5%9B%BD%E5%AE%B6%E6%B2%BB%E5%9B%BD%E7%90%86%E6%94%BF%E7%A0%94%E8%AE%A8%E4%BC%9A%E4%B8%BE%E5%8A%9E"
+        },
+        {
+          "rank": 4,
+          "title": "天津迎来了真正的宣发期",
+          "hot": "1108万",
+          "hotRaw": 11082555,
+          "cover": "https://p3-sign.douyinpic.com/tos-cn-i-0813c001/o4EaIAAA9CyGAVDrUFAtfLAVerpAFEAgDAgsCP~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=B3LI8DDQIeE3dzQ4cEnQTdeE7pI%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E5%A4%A9%E6%B4%A5%E8%BF%8E%E6%9D%A5%E4%BA%86%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%AE%A3%E5%8F%91%E6%9C%9F"
+        },
+        {
+          "rank": 5,
+          "title": "新疆三文鱼这回鲜到眼前了",
+          "hot": "1051万",
+          "hotRaw": 10508500,
+          "cover": "https://p26-sign.douyinpic.com/tos-cn-p-0015/oA8Wth7xBEMNSppQffX4JgGhB4HIgACRPeoaJA~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=Yq0U4p5Q5bAvEQkVJgsVRt4DteU%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E6%96%B0%E7%96%86%E4%B8%89%E6%96%87%E9%B1%BC%E8%BF%99%E5%9B%9E%E9%B2%9C%E5%88%B0%E7%9C%BC%E5%89%8D%E4%BA%86"
+        },
+        {
+          "rank": 6,
+          "title": "王楚钦孙颖莎晋级混双决赛",
+          "hot": "1048万",
+          "hotRaw": 10477557,
+          "cover": "https://p9-sign.douyinpic.com/tos-cn-p-0015/oc6fBDEQQBAWG5NfKhFEbtsMM9fWVBAWDCw7J0~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=1gSEHUxEyQJg%2B48qiuj6yuKH9Aw%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8E%E6%99%8B%E7%BA%A7%E6%B7%B7%E5%8F%8C%E5%86%B3%E8%B5%9B"
+        },
+        {
+          "rank": 7,
+          "title": "黄河石林的弯挡不住上进的心",
+          "hot": "936万",
+          "hotRaw": 9360284,
+          "cover": "https://p11-sign.douyinpic.com/tos-cn-p-0015/oYDnfDgAICAtcgbtBn2x2a41URYfCE1genosep~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=5gJ%2BSdz2ipyXoosT%2Fhie3QYfQQg%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E9%BB%84%E6%B2%B3%E7%9F%B3%E6%9E%97%E7%9A%84%E5%BC%AF%E6%8C%A1%E4%B8%8D%E4%BD%8F%E4%B8%8A%E8%BF%9B%E7%9A%84%E5%BF%83"
+        },
+        {
+          "rank": 8,
+          "title": "盘点航展多国飞行队名场面",
+          "hot": "930万",
+          "hotRaw": 9300889,
+          "cover": "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-p-0015c000-ce/oMxnRBemrIEHwFJaBjFEwuDFAGA9XK3QQIf0op~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=N1A3dXkTdz%2FjOxZGfXZ2QTHUDPw%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E7%9B%98%E7%82%B9%E8%88%AA%E5%B1%95%E5%A4%9A%E5%9B%BD%E9%A3%9E%E8%A1%8C%E9%98%9F%E5%90%8D%E5%9C%BA%E9%9D%A2"
+        },
+        {
+          "rank": 9,
+          "title": "退役空军老兵在航展圆梦了",
+          "hot": "927万",
+          "hotRaw": 9273921,
+          "cover": "https://p3-sign.douyinpic.com/tos-cn-p-0015c000-ce/o0L0frBwfABGFgDyAaM2vQQw1F9P3G7cSoEAEy~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=zTcV29JuXiTxbkaOQXINECJSCGM%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E9%80%80%E5%BD%B9%E7%A9%BA%E5%86%9B%E8%80%81%E5%85%B5%E5%9C%A8%E8%88%AA%E5%B1%95%E5%9C%86%E6%A2%A6%E4%BA%86"
+        },
+        {
+          "rank": 10,
+          "title": "星夜铠首支预告公开",
+          "hot": "917万",
+          "hotRaw": 9173585,
+          "cover": "https://p26-sign.douyinpic.com/tos-cn-p-0015c000-ce/ooDAjmbUINjaZ9AvbxiMCPEIFPvLiAaBzPOzB~noop.jpeg?lk3s=bfd515bb&x-expires=1797058800&x-signature=1mU0L983fL%2F3wYSgcesPqqD33Hs%3D&from=3218412987",
+          "link": "https://www.douyin.com/search/%E6%98%9F%E5%A4%9C%E9%93%A0%E9%A6%96%E6%94%AF%E9%A2%84%E5%91%8A%E5%85%AC%E5%BC%80"
+        }
+      ],
+      "cacheState": "network",
+      "fetchedAt": 1797037625773
+    }
+  ],
+  "history": {
+    "date": "12-12",
+    "items": [
+      {
+        "year": "1642",
+        "title": "荷兰航海家亚伯·塔斯曼发现新西兰"
+      },
+      {
+        "year": "1821",
+        "title": "法国著名作家居斯塔夫·福楼拜出生"
+      },
+      {
+        "year": "1863",
+        "title": "挪威印象派画家爱德华·蒙克出生"
+      },
+      {
+        "year": "1915",
+        "title": "美国著名歌唱家法兰克·辛纳屈出生"
+      },
+      {
+        "year": "1921",
+        "title": "美国女天文学家亨丽爱塔·勒维特逝世"
+      }
+    ],
+    "cacheState": "fresh"
+  },
+  "moyu": {
+    "quote": "有的人为了工作而活着，有的人为了摸鱼而工作。我显然属于后者。",
+    "week": {
+      "passed": 6,
+      "total": 7,
+      "remaining": 1,
+      "percentage": 86
+    },
+    "year": {
+      "passed": 346,
+      "total": 365,
+      "remaining": 19,
+      "percentage": 95
+    },
+    "nextWeekend": {
+      "date": "2026-12-13",
+      "weekday": "星期日",
+      "daysUntil": 1
+    },
+    "cacheState": "fresh"
+  }
+}

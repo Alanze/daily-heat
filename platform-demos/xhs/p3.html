@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-platform="xhs">
+<head>
+<meta charset="utf-8">
+<title>小红书 · 第 3 页</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+  --body:36px;
+  --pad-t:64px;
+  --pad-r:76px;
+  --pad-b:56px;
+  --pad-l:76px;}
+  html,body{width:1080px;height:1440px;overflow:hidden;background:#fff}
+  body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  img{display:block}
+  
+.page{width:100%;height:100%;display:flex;flex-direction:column;color:#14130F;background:var(--paper);
+  padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.brand{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.16);letter-spacing:-0.02em;line-height:1}
+.brand em{font-style:normal;color:var(--accent)}
+.stamp{text-align:right;font-family:Georgia,"Times New Roman",serif}
+.stamp .d{font-size:calc(var(--body) * 1.5);line-height:1;letter-spacing:-0.02em}
+.stamp .w{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.44);letter-spacing:0.14em;color:#5B574C;margin-top:8px}
+.rule{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:calc(var(--body) * 0.62)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--body) * 0.4);
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);letter-spacing:0.1em;color:#5B574C}
+.label{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.32em;color:var(--accent);
+  margin-top:calc(var(--body) * 0.7)}
+.lead{margin-top:calc(var(--body) * 0.36);font-size:calc(var(--body) * 1.2);line-height:1.45;font-weight:400;
+  letter-spacing:0.004em}
+.items{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:calc(var(--body) * 0.8);
+  border-top:1px solid var(--hair);padding-top:calc(var(--body) * 0.2)}
+.item{display:flex;gap:calc(var(--body) * 0.42);padding:calc(var(--body) * 0.34) 0}
+.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.48);color:var(--accent);
+  min-width:calc(var(--body) * 0.78);padding-top:calc(var(--body) * 0.2);letter-spacing:0.02em}
+.item .txt{flex:1}
+.item p{font-size:var(--body);line-height:1.55;line-break:strict}
+.item .src{margin-top:calc(var(--body) * 0.16)}
+.strip{margin-top:calc(var(--body) * 0.6);border-top:2px solid #14130F;padding-top:calc(var(--body) * 0.34);
+  display:flex;align-items:baseline;gap:calc(var(--body) * 0.7);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.strip .city{font-size:calc(var(--body) * 0.72)}
+.strip .temp{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 1.24);line-height:1}
+.strip .deg{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:0.42em;vertical-align:super;line-height:0;margin-left:2px}
+.strip .cond{font-size:calc(var(--body) * 0.46);color:#5B574C;letter-spacing:0.03em;line-height:1.6}
+.strip .aqi{margin-left:auto;text-align:right;font-size:calc(var(--body) * 0.42);color:#5B574C;letter-spacing:0.03em}
+.strip .aqi b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.82);color:#14130F;font-weight:400}
+.foot{margin-top:calc(var(--body) * 0.46);display:flex;justify-content:space-between;align-items:flex-end;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.4);color:#8B8577;letter-spacing:0.04em}
+.foot .spec{opacity:0.8}
+
+.src{display:inline-block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);
+  color:#7A7568;letter-spacing:0.04em;line-height:1.5;white-space:nowrap}
+.pager{display:flex;align-items:baseline;gap:6px;font-family:Georgia,"Times New Roman",serif;color:#14130F}
+.pager .cur{font-size:calc(var(--body) * 0.62);letter-spacing:-0.01em}
+.pager .sep{font-size:calc(var(--body) * 0.42);color:#B9B3A4}
+.pager .tot{font-size:calc(var(--body) * 0.42);color:#7A7568}
+.pager .track{display:block;width:calc(var(--body) * 2.6);height:2px;background:#DDD7C8;margin-left:10px;
+  position:relative;align-self:center}
+.pager .track i{position:absolute;left:0;top:0;height:2px;background:#B3261E}
+.cont{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.18em;color:#8C8778;
+  text-align:right;margin-top:calc(var(--body) * 0.5)}
+
+
+:root{--paper:#FFFFFF;--accent:#C2185B;--hair:#E4DDE0}
+.page{padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l)}
+
+.brand{letter-spacing:0.02em}
+.item .no{display:inline-flex;align-items:center;justify-content:center;
+  min-width:calc(var(--body) * 0.92);height:calc(var(--body) * 0.92);background:var(--accent);color:#fff;
+  font-size:calc(var(--body) * 0.42);border-radius:calc(var(--body) * 0.16);padding-top:0;line-height:1;
+  margin-top:calc(var(--body) * 0.2)}
+.item{gap:calc(var(--body) * 0.5)}
+.label{letter-spacing:0.22em}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div class="brand">每日<em>热度</em></div>
+    <div class="stamp"><div class="d">12.11</div><div class="w">五</div></div>
+  </div>
+  <div class="rule"></div>
+  <div class="meta"><span>今日要闻</span><span>第 12 — 15 条</span></div>
+  
+  <div class="items" style="margin-top:calc(var(--body) * 0.5);border-top:0;justify-content:space-between;">
+    <div class="item"><span class="no">12</span>
+    <div class="txt"><p>高市被列为《福布斯》“全球最具影响力女性” 榜首，欧盟冯德莱恩第二，意总理第三</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">13</span>
+    <div class="txt"><p>美联储如期加息 25 个基点，点阵图预计明年或再加息两次</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">14</span>
+    <div class="txt"><p>黄仁勋基本年薪降至 1 美元，丧失价值上亿美元期权；英伟达临时 CEO 任职 11 天，报酬达 2025 万美元</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">15</span>
+    <div class="txt"><p>美国众议院通过法案，限制在职总统、副总统等新购入个股；特朗普名下账户 9 月被披露 751 笔证券交易，2025 年超 2.1 万笔</p><span class="src ">— 60s 早报</span></div></div>
+  </div>
+  
+  <footer class="foot">
+    <span>数据来源 · 60s 开放 API</span>
+    <span>第 3 页 / 共 3 页</span>
+  </footer>
+</div>
+</body>
+</html>
