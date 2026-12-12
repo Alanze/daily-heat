@@ -1,7 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { loadBrief, loadHot, loadWeather, loadHistory, loadMoyu } from './lib/api.mjs'
-import { attachSources } from './lib/enrich.mjs'
+import { collectNews, hydrateLeads, SOURCES } from './lib/news.mjs'
 import { rootDir } from './lib/http.mjs'
 
 const args = process.argv.slice(2)
@@ -12,54 +11,60 @@ const flag = (name, fallback) => {
 }
 const has = (name) => args.includes(`--${name}`)
 
-async function settle(label, task) {
-  try {
-    return { ok: true, label, value: await task }
-  } catch (error) {
-    console.warn(`[warn] ${label}: ${error.message}`)
-    return { ok: false, label, value: null }
-  }
+const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
+
+function timeLabel(iso) {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ''
+  const hh = String(date.getHours()).padStart(2, '0')
+  const mm = String(date.getMinutes()).padStart(2, '0')
+  return `${hh}:${mm}`
 }
 
+/**
+ * 合成一期要闻。每条都能点回原文：
+ * text 用标题，detail 用原文导语删减，sourceText 写源与频道。
+ */
 async function fetchDigest() {
-  const city = flag('city', '上海')
-  const force = has('force')
-  const limit = Number(flag('limit', 10))
+  const limit = Number(flag('limit', 16))
+  const tiers = has('light') ? ['hard', 'light'] : ['hard']
+  const { items, failures, stats } = await collectNews({ limit, tiers })
+  // RSS 里缺导语的条目，回原文页补一次，补不到就只留标题
+  await hydrateLeads(items, { maxLookups: has('no-lead') ? 0 : 8 })
 
-  const [brief, weather, history, moyu, ...hot] = await Promise.all([
-    settle('brief', loadBrief({ force })),
-    settle('weather', loadWeather(city, { force })),
-    settle('history', loadHistory({ force })),
-    settle('moyu', loadMoyu({ force })),
-    settle('weibo', loadHot('weibo', { force, limit })),
-    settle('zhihu', loadHot('zhihu', { force, limit })),
-    settle('bili', loadHot('bili', { force, limit })),
-    settle('douyin', loadHot('douyin', { force, limit })),
-  ])
+  const now = new Date()
+  const news = items.map((item, index) => ({
+    index: index + 1,
+    text: item.title,
+    detail: item.summary,
+    link: item.link,
+    source: item.source,
+    channel: item.channel,
+    publishedAt: item.publishedAt,
+    timeLabel: timeLabel(item.publishedAt),
+    ageHours: item.ageHours,
+    sourceText: [item.source, item.channel].filter(Boolean).join(' · '),
+  }))
 
-  const briefData = brief.value
-  const hotLists = hot.filter((entry) => entry.ok).map((entry) => entry.value)
-  const newsWithSources = briefData ? attachSources(briefData.news, hotLists) : []
   const digest = {
     meta: {
-      generatedAt: new Date().toISOString(),
-      date: briefData?.date || new Date().toISOString().slice(0, 10),
-      weekday: briefData?.weekday || '',
-      lunar: briefData?.lunar || '',
-      city,
-      attribution: '正文与热榜均来自 60s 开放 API；每条来源为原文署名或热榜交叉命中结果',
-      sources: Object.fromEntries(
-        [brief, weather, history, moyu, ...hot].map((entry) => [
-          entry.label,
-          entry.ok ? entry.value.cacheState : 'failed',
-        ]),
+      generatedAt: now.toISOString(),
+      date: now.toISOString().slice(0, 10),
+      weekday: WEEKDAYS[now.getDay()],
+      count: news.length,
+      updatedLabel: timeLabel(now.toISOString()),
+      sourceCount: stats.ok,
+      mediaCount: new Set(news.map((item) => item.source)).size,
+      stats,
+      failures,
+      attribution: '标题与导语均抓自新闻机构自己发布的 RSS，未改写、未编造；每条附原文链接',
+    },
+    brief: {
+      news,
+      sources: SOURCES.filter((item) => tiers.includes(item.tier || 'hard')).map(
+        ({ id, name, channel, url }) => ({ id, name, channel, url }),
       ),
     },
-    brief: briefData ? { ...briefData, news: newsWithSources } : briefData,
-    weather: weather.value,
-    hot: hotLists,
-    history: history.value,
-    moyu: moyu.value,
   }
 
   const outDir = path.join(rootDir(), 'data')
@@ -67,10 +72,15 @@ async function fetchDigest() {
   const file = path.join(outDir, 'digest.json')
   await writeFile(file, JSON.stringify(digest, null, 2), 'utf8')
 
-  const newsCount = digest.brief?.news.length ?? 0
-  const hotCount = digest.hot.reduce((sum, list) => sum + list.items.length, 0)
   console.log(`digest → ${file}`)
-  console.log(`  早报 ${newsCount} 条 · 热榜 ${digest.hot.length} 源 ${hotCount} 条 · 天气 ${digest.weather ? 'ok' : 'missing'}`)
+  console.log(
+    `  ${news.length} 条 · 源 ${stats.ok}/${stats.sources} · 原始 ${stats.raw} → 去重 ${stats.afterDedupe}`,
+  )
+  if (failures.length) {
+    console.log(`  失败源：${failures.map((f) => `${f.source}/${f.channel}`).join('、')}`)
+  }
+  const channels = [...new Set(news.map((item) => item.channel))]
+  console.log(`  覆盖频道：${channels.join(' / ')}`)
   return digest
 }
 
@@ -80,5 +90,5 @@ if (command === 'fetch') {
     process.exitCode = 1
   })
 } else {
-  console.log('usage: node src/cli.mjs fetch [--city 上海] [--limit 10] [--force]')
+  console.log('usage: node src/cli.mjs fetch [--limit 16]')
 }

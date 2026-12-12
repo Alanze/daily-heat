@@ -1,0 +1,72 @@
+{
+  "name": "daily-heat",
+  "description": "把当天要闻出成图或文字，供群机器人调用。数据抓自各新闻机构自己发布的 RSS，未改写原文。",
+  "endpoints": {
+    "json": "/v1/daily",
+    "text": "/v1/daily?encoding=text",
+    "image": "/v1/daily?encoding=image&platform={qq|wechat|xhs|douyin}",
+    "sources": "/v1/sources",
+    "meta": "/v1/meta"
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_daily_news",
+        "description": "获取今天的要闻列表。每条含标题、原文导语、来源媒体、频道、发布时间和原文链接。用于播报、摘要、问答。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "limit": { "type": "integer", "description": "最多返回几条，默认全部（通常 16 条）" },
+            "channel": {
+              "type": "string",
+              "description": "只取某个频道的条目，如 要闻、国内、国际、财经、商业、科技、社会、体育"
+            },
+            "source": { "type": "string", "description": "只取某家媒体，如 中新网、IT之家、36氪" },
+            "q": { "type": "string", "description": "按关键词过滤标题与导语" }
+          },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_daily_news_image",
+        "description": "取当天的要闻图，返回 PNG。平台可选：qq（1:1 一屏速览，适合群聊卡片）、wechat（3:4 长图）、xhs（3:4 轮播）、douyin（9:16 竖版图文）。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "platform": {
+              "type": "string",
+              "enum": ["qq", "wechat", "xhs", "douyin"],
+              "description": "出图平台，默认 qq"
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_daily_news_text",
+        "description": "取当天的要闻纯文本，已经排好序、带来源，可直接贴进群消息。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "limit": { "type": "integer", "description": "最多几条" }
+          },
+          "required": []
+        }
+      }
+    }
+  ],
+  "example": {
+    "curl": [
+      "curl $BASE/v1/daily?limit=5",
+      "curl $BASE/v1/daily?encoding=text",
+      "curl $BASE/v1/daily?encoding=image&platform=douyin -o today.png"
+    ]
+  }
+}

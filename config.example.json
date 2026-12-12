@@ -1,0 +1,23 @@
+{
+  "baseUrl": "http://127.0.0.1:4321",
+  "targets": [
+    {
+      "type": "manual",
+      "name": "微信群（手动转发）",
+      "platform": "wechat"
+    },
+    {
+      "type": "wechatferry",
+      "name": "微信群（本机自动发，风险自担）",
+      "baseUrl": "http://127.0.0.1:5000",
+      "roomId": "填群 id，形如 12345678@chatroom",
+      "platform": "wechat"
+    },
+    {
+      "type": "webhook",
+      "name": "自建转发 / 抖音群工具服务",
+      "url": "http://127.0.0.1:8080/daily-heat",
+      "platform": "douyin"
+    }
+  ]
+}

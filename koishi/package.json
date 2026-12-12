@@ -1,0 +1,20 @@
+{
+  "name": "koishi-plugin-daily-heat",
+  "version": "1.0.0",
+  "description": "每日热度：把当天要闻出成图发到 QQ 群",
+  "main": "src/index.js",
+  "license": "MIT",
+  "keywords": ["chatbot", "koishi", "plugin", "news"],
+  "peerDependencies": {
+    "koishi": "^4.17.0"
+  },
+  "koishi": {
+    "description": {
+      "zh": "每日热度：抓取新闻站 RSS，按平台规格出图发到群里。指令 /60s、/60s text、/60s list。"
+    },
+    "service": {
+      "required": [],
+      "optional": []
+    }
+  }
+}

@@ -3,248 +3,506 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>每日热度 · 分发出图预览</title>
+<title>每日热度 · 2026-12-12 要闻</title>
+<meta name="description" content="从新闻机构自己的 RSS 抓取 16 条要闻，按微信、小红书、抖音、QQ 各自的规格出图，可直接发群。">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --ink:#14130F; --muted:#6E695C; --faint:#9B9585; --line:#E2DDD0;
-  --paper:#FAF9F4; --card:#FFFFFF; --accent:#B3261E;
+  --paper:#FAF9F4; --ink:#14130F; --sub:#4A4740; --faint:#8B8577;
+  --line:#D8D3C4; --line2:#E7E3D6; --accent:#B3261E;
+  --serif:"SimSun","Songti SC","Noto Serif CJK SC",serif;
+  --sans:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
 }
-html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);
-  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.6;
   -webkit-font-smoothing:antialiased}
-.wrap{max-width:1420px;margin:0 auto;padding:0 40px 80px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
-.top{border-bottom:2px solid var(--ink);padding:34px 0 18px;display:flex;justify-content:space-between;
-  align-items:flex-end;gap:24px;flex-wrap:wrap}
-.brand{font-size:38px;letter-spacing:-0.03em;line-height:1}
+header{border-bottom:1px solid var(--ink);padding:34px 0 0}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:14px}
+.brand{font-family:var(--sans);font-size:38px;font-weight:500;letter-spacing:-0.01em;line-height:1}
 .brand em{font-style:normal;color:var(--accent)}
-.sub{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:0.12em}
-.stamp{text-align:right;font-family:Georgia,serif}
-.stamp .d{font-size:32px;line-height:1}
-.stamp .w{margin-top:6px;font-family:"SimHei",sans-serif;font-size:12px;color:var(--muted);letter-spacing:0.16em}
+.when{text-align:right;font-family:var(--mono);font-size:13px;color:var(--sub);letter-spacing:0.02em}
+.when b{display:block;font-family:var(--sans);font-size:26px;font-weight:400;color:var(--ink);letter-spacing:-0.02em}
+.strip{display:flex;gap:26px;flex-wrap:wrap;border-top:2px solid var(--ink);padding:11px 0;
+  font-family:var(--sans);font-size:12.5px;letter-spacing:0.06em;color:var(--sub)}
+.strip b{font-family:var(--mono);font-size:15px;font-weight:400;color:var(--ink);margin-right:5px}
 
-.bar{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:26px}
-.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:14px 22px 12px;
-  font:inherit;font-size:15px;color:var(--muted);cursor:pointer;letter-spacing:0.04em;position:relative;top:1px}
+main{display:grid;grid-template-columns:1fr 392px;gap:52px;padding:38px 0 8px;align-items:start}
+h2{font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:0.18em;color:var(--accent);
+  margin-bottom:16px}
+
+.list{list-style:none;border-top:1px solid var(--ink)}
+.row{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line2)}
+.row .no{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:22px;padding-top:6px}
+.row .body{flex:1;min-width:0}
+.ttl{font-family:var(--sans);font-size:17.5px;line-height:1.45;color:var(--ink);text-decoration:none;
+  display:block;font-weight:500;letter-spacing:0.004em}
+.ttl:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.det{margin-top:5px;font-size:13.8px;line-height:1.6;color:var(--sub)}
+.meta2{margin-top:7px;font-family:var(--sans);font-size:11.5px;color:var(--faint);letter-spacing:0.04em}
+.chip{color:var(--faint);margin-right:3px}
+
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--ink);margin-bottom:22px}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:0 16px 9px;
+  font-family:var(--sans);font-size:13.5px;color:var(--faint);cursor:pointer;letter-spacing:0.04em;
+  margin-bottom:-1px;transition:color .15s}
+.tab:first-child{padding-left:0}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.tab span{display:block;font-size:11px;color:var(--faint);letter-spacing:0.1em;margin-top:4px}
+.panel{display:none}
+.panel[data-active="true"]{display:block}
+.spec h3{font-family:var(--sans);font-size:17px;font-weight:500;letter-spacing:0.01em}
+.spec .sub{font-size:12.5px;color:var(--faint);letter-spacing:0.04em;margin-top:4px;font-family:var(--sans)}
+.spec dl{display:grid;grid-template-columns:56px 1fr;gap:3px 10px;margin:14px 0 0;
+  font-family:var(--sans);font-size:12px;color:var(--sub)}
+.spec dt{color:var(--faint)}
+.spec dd{font-family:var(--mono);font-size:12px}
+.spec .note{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--faint);border-left:2px solid var(--line);
+  padding-left:10px}
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+.plate{border:1px solid var(--line);background:#fff;padding:6px}
+.plate img{width:100%;height:auto;display:block}
+.plate figcaption{display:flex;justify-content:space-between;font-family:var(--sans);font-size:11.5px;
+  color:var(--faint);margin-top:7px;padding:0 1px;letter-spacing:0.04em}
+.plate figcaption a{color:var(--accent);text-decoration:none}
+.plate figcaption a:hover{text-decoration:underline}
+.empty{font-size:13px;color:var(--faint)}
 
-.panel{display:none;padding-top:34px}
-.panel[data-active="true"]{display:grid;grid-template-columns:268px 1fr;gap:44px;align-items:start}
+section.block{border-top:1px solid var(--ink);padding:34px 0 40px}
+section.block > h2{margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
 
-.spec{position:sticky;top:24px}
-.spec h3{font-size:19px;letter-spacing:0.01em;line-height:1.3}
-.spec .sub2{margin-top:6px;font-size:12px;color:var(--faint);letter-spacing:0.06em}
-.spec .ratio{margin-top:16px;font-family:Georgia,serif;font-size:40px;line-height:1;letter-spacing:-0.02em}
-.spec .cap{margin-top:4px;font-size:12px;color:var(--faint);letter-spacing:0.08em}
-.spec dl{margin-top:24px;border-top:1px solid var(--line)}
-.spec dt{font-size:11px;color:var(--faint);letter-spacing:0.16em;margin-top:16px}
-.spec dd{font-size:14px;margin-top:5px;line-height:1.6}
-.spec .note{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;
-  line-height:1.75;color:var(--muted)}
+.codebox{position:relative;border:1px solid var(--line);background:#fff}
+.codebox pre{font-family:var(--mono);font-size:12.5px;line-height:1.75;padding:18px 20px;overflow:auto;
+  max-height:270px;white-space:pre-wrap;color:var(--sub)}
+.copy{position:absolute;top:10px;right:10px;appearance:none;border:1px solid var(--line);background:var(--paper);
+  font-family:var(--sans);font-size:11.5px;padding:5px 11px;cursor:pointer;color:var(--sub);letter-spacing:0.04em}
+.copy:hover{border-color:var(--ink);color:var(--ink)}
+.copy[data-done="true"]{color:var(--accent);border-color:var(--accent)}
 
-.strip{display:flex;gap:28px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
-.shot{flex:0 0 auto;background:none;border:0;padding:0;cursor:zoom-in;text-align:left;font:inherit}
-.shot img{display:block;width:100%;border:1px solid var(--line);background:#fff;
-  box-shadow:0 1px 2px rgba(20,19,15,0.04);transition:box-shadow .18s ease, transform .18s ease}
-.shot:hover img{box-shadow:0 6px 22px rgba(20,19,15,0.10);transform:translateY(-2px)}
-.shot figcaption{margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:0.06em;
-  display:flex;justify-content:space-between;gap:10px}
-.shot figcaption b{font-weight:400;color:var(--ink)}
-.shot figcaption i{font-style:normal;color:var(--faint);font-family:Georgia,serif}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-family:var(--sans);font-size:11px;letter-spacing:0.16em;color:var(--faint);font-weight:400;
+  border-bottom:1px solid var(--line)}
+td code{color:var(--accent)}
+.hint{font-family:var(--sans);font-size:12px;color:var(--faint);margin-top:12px;line-height:1.8}
+kbd{font-family:var(--mono);background:#fff;border:1px solid var(--line);padding:1px 5px;font-size:11.5px}
 
-.foot{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
-  gap:20px;flex-wrap:wrap;font-size:12px;color:var(--faint);line-height:1.7}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.group{background:var(--paper);padding:22px 22px 24px}
+.group h4{font-family:var(--sans);font-size:15px;font-weight:500;display:flex;align-items:baseline;gap:8px}
+.group h4 span{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:0.08em;font-weight:400}
+.group .way{margin-top:12px;font-size:13.5px;line-height:1.75;color:var(--sub)}
+.group .way b{font-family:var(--sans);font-weight:500;color:var(--ink)}
+.group ol{margin:10px 0 0 16px;font-size:13px;line-height:1.85;color:var(--sub)}
+.group .flag{display:inline-block;font-family:var(--sans);font-size:10.5px;letter-spacing:0.08em;
+  border:1px solid var(--line);padding:1px 6px;color:var(--faint);margin-top:12px}
+.group .flag.ok{color:#1F6B3B;border-color:#BFD8C7}
+.group .flag.half{color:#8A5A12;border-color:#E0CDB0}
 
-.lightbox{position:fixed;inset:0;background:rgba(20,19,15,0.88);display:none;z-index:50;
-  padding:32px;overflow:auto;cursor:zoom-out}
-.lightbox[data-open="true"]{display:flex;align-items:flex-start;justify-content:center}
-.lightbox img{max-width:100%;height:auto;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+footer{border-top:2px solid var(--ink);padding:22px 0 46px;font-family:var(--sans);font-size:11.5px;
+  color:var(--faint);line-height:1.9;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{color:var(--sub)}
 
 @media (max-width:900px){
-  .wrap{padding:0 20px 60px}
-  .panel[data-active="true"]{grid-template-columns:1fr}
-  .spec{position:static}
-  .brand{font-size:28px}
-  .strip{gap:18px}
-  .shot{width:74vw}
+  main{grid-template-columns:1fr;gap:36px}
+  .two,.groups{grid-template-columns:1fr}
+  .brand{font-size:30px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
+
+<header>
+  <div class="hrow">
+    <div class="brand">每日<em>热度</em></div>
+    <div class="when"><b>2026.12.12</b>星期六</div>
+  </div>
+  <div class="strip">
+    <span><b>16</b>条要闻</span>
+    <span><b>9</b>个信源</span>
+    <span><b>3</b>家媒体</span>
+    <span><b>8</b>个频道</span>
+    <span><b>09:40</b>更新</span>
+    <span style="margin-left:auto">每条可点回原文</span>
+  </div>
+</header>
+
+<main>
+  <div>
+    <h2>今日要闻</h2>
+    <ul class="list"><li class="row">
+        <span class="no">01</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/sh/2026/12-12/10747305.shtml" target="_blank" rel="noopener">中东部大范围雨雪冰冻天气开启多地气温将全天处于冰点之下</a>
+          <p class="det">中国天气网讯今天(12月12日)，受新一股冷空气影响，中东部大范围雨雪冰冻天气开启。</p>
+          <div class="meta2"><span class="chip">要闻</span>· 中新网 · 09:30</div>
+        </div>
+      </li><li class="row">
+        <span class="no">02</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/sh/2026/12-12/10747303.shtml" target="_blank" rel="noopener">“星星很大”的云南丽江进入最佳观星季 10条观星线路供选</a>
+          <p class="det">11日，“舍不得的丽江·星星很大的地方”2026年观星季在云南省丽江市玉龙雪山甘海子启动。</p>
+          <div class="meta2"><span class="chip">要闻</span>· 中新网 · 09:23</div>
+        </div>
+      </li><li class="row">
+        <span class="no">03</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/sh/2026/12-12/10747299.shtml" target="_blank" rel="noopener">以技赋能自贸港海南多举措锻造高素质产业技能人才</a>
+          <p class="det">在海南自贸港加快高质量发展进程中，一套系统培育、畅通成长、激励创新的技能人才培育布局正在落地。</p>
+          <div class="meta2"><span class="chip">要闻</span>· 中新网 · 09:23</div>
+        </div>
+      </li><li class="row">
+        <span class="no">04</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/gn/2026/12-11/10747265.shtml" target="_blank" rel="noopener">王毅会见英国首相国家安全事务顾问鲍威尔</a>
+          
+          <div class="meta2"><span class="chip">国内</span>· 中新网 · 23:37</div>
+        </div>
+      </li><li class="row">
+        <span class="no">05</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/gn/2026/12-11/10747258.shtml" target="_blank" rel="noopener">中国官方连打“虎”：王晓东被“双开”、朱昌杰被开除党籍</a>
+          <p class="det">中央纪委国家监委11日通报连打“虎”。其中，十四届全国政协原常委、农业和农村委员会原副主任王晓东严重违纪违法被开除党籍和公职，新疆维吾尔自治区政…</p>
+          <div class="meta2"><span class="chip">国内</span>· 中新网 · 23:34</div>
+        </div>
+      </li><li class="row">
+        <span class="no">06</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/gn/2026/12-11/10747252.shtml" target="_blank" rel="noopener">中国装备打通东南亚最长铁路隧道</a>
+          <p class="det">从突发涌水、岩爆到高温高湿，中国自主研制的两台大型掘进机在马来西亚半岛的群山中克服多重地质和气候挑战，打通了东南亚最长的铁路隧道——云顶隧道。</p>
+          <div class="meta2"><span class="chip">国内</span>· 中新网 · 23:31</div>
+        </div>
+      </li><li class="row">
+        <span class="no">07</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/gj/2026/12-11/10747266.shtml" target="_blank" rel="noopener">日本拟大幅增加未来5年防卫预算</a>
+          <p class="det">日本首相高市早苗11日晚在记者会上表示，拟将2027财年起5年的防卫预算总额定为约66.3万亿日元，较当前约43万亿日元的五年防卫预算大幅增加。</p>
+          <div class="meta2"><span class="chip">国际</span>· 中新网 · 23:39</div>
+        </div>
+      </li><li class="row">
+        <span class="no">08</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/cj/2026/12-11/10747269.shtml" target="_blank" rel="noopener">内地与澳门“跨境支付通”12月14日上线支持双向即时跨境转账</a>
+          <p class="det">记者11日从澳门金融管理局(下称“金管局”)获悉，澳门金管局与中国人民银行当日联合宣布，“快速支付系统”(FPS)第三期优化成果——“跨境支付通…</p>
+          <div class="meta2"><span class="chip">财经</span>· 中新网 · 23:40</div>
+        </div>
+      </li><li class="row">
+        <span class="no">09</span>
+        <div class="body">
+          <a class="ttl" href="https://www.36kr.com/newsflashes/4108557474137607" target="_blank" rel="noopener">港股IPO募资额有望创近五年新高 “A+H”上市公司进一步扩容</a>
+          
+          <div class="meta2"><span class="chip">商业</span>· 36氪 · 09:30</div>
+        </div>
+      </li><li class="row">
+        <span class="no">10</span>
+        <div class="body">
+          <a class="ttl" href="https://www.36kr.com/newsflashes/4108556371117832" target="_blank" rel="noopener">多家PCB设备行业公司称下半年订单量普遍好于上半年部分订单已排产至2027年底</a>
+          <p class="det">受下游扩产、技术迭代等因素影响，2026年以来，PCB设备行业景气度持续处于高位。</p>
+          <div class="meta2"><span class="chip">商业</span>· 36氪 · 09:19</div>
+        </div>
+      </li><li class="row">
+        <span class="no">11</span>
+        <div class="body">
+          <a class="ttl" href="https://www.36kr.com/newsflashes/4108546079459079" target="_blank" rel="noopener">纳斯达克：Anthropic、通用汽车、希尔顿、金佰利、Medline获纳入纳斯达克100指数</a>
+          
+          <div class="meta2"><span class="chip">商业</span>· 36氪 · 09:09</div>
+        </div>
+      </li><li class="row">
+        <span class="no">12</span>
+        <div class="body">
+          <a class="ttl" href="https://www.ithome.com/1/040/821.htm" target="_blank" rel="noopener">价值约 24 亿美元：Anthropic 联合创始人宣布向近 2000 万美国儿童赠股</a>
+          <p class="det">Anthropic 联合创始人、首席算力官汤姆 · 布朗（Tom Brown）昨日（12 月 11 日周五）在 X 平台发布推文， 宣布与妻子米…</p>
+          <div class="meta2"><span class="chip">科技</span>· IT之家 · 09:30</div>
+        </div>
+      </li><li class="row">
+        <span class="no">13</span>
+        <div class="body">
+          <a class="ttl" href="https://www.ithome.com/1/040/820.htm" target="_blank" rel="noopener">厦门翔安国际机场已具备投用条件，计划明年 1 月 21 日投入运营</a>
+          
+          <div class="meta2"><span class="chip">科技</span>· IT之家 · 09:26</div>
+        </div>
+      </li><li class="row">
+        <span class="no">14</span>
+        <div class="body">
+          <a class="ttl" href="https://www.ithome.com/1/040/819.htm" target="_blank" rel="noopener">抖音持续打击治理色情低俗内容：今年累计配合有关部门抓获 214 人，月均处置 38.2 万条违规信息</a>
+          <p class="det">据抖音黑板报，近期平台色情低俗违规行为不断演变，呈现出团伙化、跨境化特征，违规链条日趋复杂。对此，抖音持续升级治理能力，压缩违规内容生存空间。</p>
+          <div class="meta2"><span class="chip">科技</span>· IT之家 · 09:18</div>
+        </div>
+      </li><li class="row">
+        <span class="no">15</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/sh/2026/12-11/10747262.shtml" target="_blank" rel="noopener">专家谈AI三重风险提倡“敏捷治理”</a>
+          <p class="det">清华大学教授、苏世民书院院长、人工智能国际治理研究院院长薛澜11日在浙江杭州接受中新社采访时表示，当前人工智能(AI)存在三重风险，即恶意使用风…</p>
+          <div class="meta2"><span class="chip">社会</span>· 中新网 · 23:36</div>
+        </div>
+      </li><li class="row">
+        <span class="no">16</span>
+        <div class="body">
+          <a class="ttl" href="https://www.chinanews.com.cn/ty/2026/12-12/10747270.shtml" target="_blank" rel="noopener">世界花样滑冰大奖赛总决赛决出五金美国选手马里宁夺四连冠</a>
+          <p class="det">2026—2027赛季国际滑联世界花样滑冰大奖赛总决赛11日在重庆进入第二个比赛日。美国选手伊利亚·马里宁在成年组男子单人滑中实现大奖赛总决赛四连冠。</p>
+          <div class="meta2"><span class="chip">体育</span>· 中新网 · 00:45</div>
+        </div>
+      </li></ul>
+  </div>
+  <div>
+    <h2>分发图</h2>
+    <div class="tabs"><button class="tab" data-target="wechat" aria-selected="true">微信</button><button class="tab" data-target="xhs" >小红书</button><button class="tab" data-target="douyin" >抖音</button><button class="tab" data-target="qq" >QQ</button></div>
+    <section class="panel" data-platform="wechat" data-active="true">
+      <div class="spec">
+        <h3>微信</h3>
+        <div class="sub">公众号图文 / 朋友圈组图</div>
+        <dl>
+          <dt>画布</dt><dd>1080 × 1440</dd>
+          <dt>比例</dt><dd>3:4</dd>
+          <dt>正文</dt><dd>32px</dd>
+          <dt>页数</dt><dd>3 页</dd>
+        </dl>
+        <p class="note">长图内嵌不变形，适合一次看完</p>
+      </div>
+      <div class="plates"><figure class="plate">
+        <img src="platform-demos/shots/wechat-cover.png" alt="微信 cover" loading="lazy">
+        <figcaption>封面
+          <a href="platform-demos/shots/wechat-cover.png" download>存图</a>
+        </figcaption>
+      </figure><figure class="plate">
+        <img src="platform-demos/shots/wechat-p2.png" alt="微信 p2" loading="lazy">
+        <figcaption>P2
+          <a href="platform-demos/shots/wechat-p2.png" download>存图</a>
+        </figcaption>
+      </figure><figure class="plate">
+        <img src="platform-demos/shots/wechat-p3.png" alt="微信 p3" loading="lazy">
+        <figcaption>P3
+          <a href="platform-demos/shots/wechat-p3.png" download>存图</a>
+        </figcaption>
+      </figure></div>
+    </section><section class="panel" data-platform="xhs" >
+      <div class="spec">
+        <h3>小红书</h3>
+        <div class="sub">笔记首图 / 轮播</div>
+        <dl>
+          <dt>画布</dt><dd>1080 × 1440</dd>
+          <dt>比例</dt><dd>3:4</dd>
+          <dt>正文</dt><dd>32px</dd>
+          <dt>页数</dt><dd>3 页</dd>
+        </dl>
+        <p class="note">轮播首图带钩子，内页逐条展开</p>
+      </div>
+      <div class="plates"><figure class="plate">
+        <img src="platform-demos/shots/xhs-cover.png" alt="小红书 cover" loading="lazy">
+        <figcaption>封面
+          <a href="platform-demos/shots/xhs-cover.png" download>存图</a>
+        </figcaption>
+      </figure><figure class="plate">
+        <img src="platform-demos/shots/xhs-p2.png" alt="小红书 p2" loading="lazy">
+        <figcaption>P2
+          <a href="platform-demos/shots/xhs-p2.png" download>存图</a>
+        </figcaption>
+      </figure><figure class="plate">
+        <img src="platform-demos/shots/xhs-p3.png" alt="小红书 p3" loading="lazy">
+        <figcaption>P3
+          <a href="platform-demos/shots/xhs-p3.png" download>存图</a>
+        </figcaption>
+      </figure></div>
+    </section><section class="panel" data-platform="douyin" >
+      <div class="spec">
+        <h3>抖音</h3>
+        <div class="sub">图文模式</div>
+        <dl>
+          <dt>画布</dt><dd>1080 × 1920</dd>
+          <dt>比例</dt><dd>9:16</dd>
+          <dt>正文</dt><dd>38px</dd>
+          <dt>页数</dt><dd>4 页</dd>
+        </dl>
+        <p class="note">字号放大一档，单屏三条不抢注意力</p>
+      </div>
+      <div class="plates"><figure class="plate">
+        <img src="platform-demos/shots/douyin-cover.png" alt="抖音 cover" loading="lazy">
+        <figcaption>封面
+          <a href="platform-demos/shots/douyin-cover.png" download>存图</a>
+        </figcaption>
+      </figure><figure class="plate">
+        <img src="platform-demos/shots/douyin-p2.png" alt="抖音 p2" loading="lazy">
+        <figcaption>P2
+          <a href="platform-demos/shots/douyin-p2.png" download>存图</a>
+        </figcaption>
+      </figure><figure class="plate">
+        <img src="platform-demos/shots/douyin-p3.png" alt="抖音 p3" loading="lazy">
+        <figcaption>P3
+          <a href="platform-demos/shots/douyin-p3.png" download>存图</a>
+        </figcaption>
+      </figure><figure class="plate">
+        <img src="platform-demos/shots/douyin-p4.png" alt="抖音 p4" loading="lazy">
+        <figcaption>P4
+          <a href="platform-demos/shots/douyin-p4.png" download>存图</a>
+        </figcaption>
+      </figure></div>
+    </section><section class="panel" data-platform="qq" >
+      <div class="spec">
+        <h3>QQ</h3>
+        <div class="sub">群分享卡片</div>
+        <dl>
+          <dt>画布</dt><dd>1080 × 1080</dd>
+          <dt>比例</dt><dd>1:1</dd>
+          <dt>正文</dt><dd>36px</dd>
+          <dt>页数</dt><dd>1 页</dd>
+        </dl>
+        <p class="note">缩到 200px 宽仍要认得出标题</p>
+      </div>
+      <div class="plates"><figure class="plate">
+        <img src="platform-demos/shots/qq-cover.png" alt="QQ cover" loading="lazy">
+        <figcaption>封面
+          <a href="platform-demos/shots/qq-cover.png" download>存图</a>
+        </figcaption>
+      </figure></div>
+    </section>
+  </div>
+</main>
+
+<section class="block">
+  <div class="two">
     <div>
-      <div class="brand">每日<em>热度</em> · 分发出图</div>
-      <div class="sub">一套内容 · 四个平台规格 · 15 条要闻 · 15 张图</div>
-    </div>
-    <div class="stamp">
-      <div class="d">12.11</div>
-      <div class="w">2026 · 星期五</div>
-    </div>
-  </header>
+      <h2>群消息文案</h2>
+      <div class="codebox">
+        <button class="copy" data-copy>复制</button>
+        <pre id="share">每日热度 · 2026-12-12 星期六
+16 条要闻 · 3 家媒体
 
-  <nav class="bar" role="tablist"><button class="tab" role="tab" data-tab="wechat" aria-selected="true">微信
-      <span>3:4 · 3 页</span></button><button class="tab" role="tab" data-tab="xhs" aria-selected="false">小红书
-      <span>3:4 · 3 页</span></button><button class="tab" role="tab" data-tab="douyin" aria-selected="false">抖音
-      <span>9:16 · 4 页</span></button><button class="tab" role="tab" data-tab="qq" aria-selected="false">QQ
-      <span>1:1 · 5 页</span></button></nav>
-  <section class="panel" data-active="true" data-panel="wechat">
-    <aside class="spec">
-      <h3>微信</h3>
-      <div class="sub2">公众号图文 / 朋友圈组图</div>
-      <div class="ratio">3:4</div>
-      <div class="cap">1080 × 1440 px</div>
-      <dl>
-        <dt>共 3 页</dt>
-        <dd>15 条全部上版，按实测高度动态分页</dd>
-        <dt>正文</dt>
-        <dd>36px / 行高 1.55</dd>
-        <dt>安全区</dt>
-        <dd>上 60 · 下 48<br>左 68 · 右 68</dd>
-        <dt>来源标注</dt>
-        <dd>每条末尾小字，取自原文署名；无署名时标数据链路</dd>
-      </dl>
-      <div class="note">长图内嵌不变形，适合一次看完</div>
-    </aside>
-    <div class="strip"><button class="shot" data-open="wechat-cover" style="width:310px">
-    <img src="platform-demos/shots/wechat-cover.png" alt="wechat 封面" loading="lazy">
-    <figcaption><b>封面</b><i>310×1440</i></figcaption>
-  </button><button class="shot" data-open="wechat-p2" style="width:310px">
-    <img src="platform-demos/shots/wechat-p2.png" alt="wechat 第 2 页" loading="lazy">
-    <figcaption><b>第 2 页</b><i>310×1440</i></figcaption>
-  </button><button class="shot" data-open="wechat-p3" style="width:310px">
-    <img src="platform-demos/shots/wechat-p3.png" alt="wechat 第 3 页" loading="lazy">
-    <figcaption><b>第 3 页</b><i>310×1440</i></figcaption>
-  </button></div>
-  </section><section class="panel" data-panel="xhs">
-    <aside class="spec">
-      <h3>小红书</h3>
-      <div class="sub2">笔记首图 / 轮播</div>
-      <div class="ratio">3:4</div>
-      <div class="cap">1080 × 1440 px</div>
-      <dl>
-        <dt>共 3 页</dt>
-        <dd>15 条全部上版，按实测高度动态分页</dd>
-        <dt>正文</dt>
-        <dd>36px / 行高 1.55</dd>
-        <dt>安全区</dt>
-        <dd>上 64 · 下 56<br>左 76 · 右 76</dd>
-        <dt>来源标注</dt>
-        <dd>每条末尾小字，取自原文署名；无署名时标数据链路</dd>
-      </dl>
-      <div class="note">轮播首图带钩子，内页逐条展开</div>
-    </aside>
-    <div class="strip"><button class="shot" data-open="xhs-cover" style="width:310px">
-    <img src="platform-demos/shots/xhs-cover.png" alt="xhs 封面" loading="lazy">
-    <figcaption><b>封面</b><i>310×1440</i></figcaption>
-  </button><button class="shot" data-open="xhs-p2" style="width:310px">
-    <img src="platform-demos/shots/xhs-p2.png" alt="xhs 第 2 页" loading="lazy">
-    <figcaption><b>第 2 页</b><i>310×1440</i></figcaption>
-  </button><button class="shot" data-open="xhs-p3" style="width:310px">
-    <img src="platform-demos/shots/xhs-p3.png" alt="xhs 第 3 页" loading="lazy">
-    <figcaption><b>第 3 页</b><i>310×1440</i></figcaption>
-  </button></div>
-  </section><section class="panel" data-panel="douyin">
-    <aside class="spec">
-      <h3>抖音</h3>
-      <div class="sub2">图文模式</div>
-      <div class="ratio">9:16</div>
-      <div class="cap">1080 × 1920 px</div>
-      <dl>
-        <dt>共 4 页</dt>
-        <dd>15 条全部上版，按实测高度动态分页</dd>
-        <dt>正文</dt>
-        <dd>44px / 行高 1.55</dd>
-        <dt>安全区</dt>
-        <dd>上 180 · 下 340<br>左 72 · 右 170</dd>
-        <dt>来源标注</dt>
-        <dd>每条末尾小字，取自原文署名；无署名时标数据链路</dd>
-      </dl>
-      <div class="note">字号放大一档，单屏三条不抢注意力</div>
-    </aside>
-    <div class="strip"><button class="shot" data-open="douyin-cover" style="width:270px">
-    <img src="platform-demos/shots/douyin-cover.png" alt="douyin 封面" loading="lazy">
-    <figcaption><b>封面</b><i>270×1920</i></figcaption>
-  </button><button class="shot" data-open="douyin-p2" style="width:270px">
-    <img src="platform-demos/shots/douyin-p2.png" alt="douyin 第 2 页" loading="lazy">
-    <figcaption><b>第 2 页</b><i>270×1920</i></figcaption>
-  </button><button class="shot" data-open="douyin-p3" style="width:270px">
-    <img src="platform-demos/shots/douyin-p3.png" alt="douyin 第 3 页" loading="lazy">
-    <figcaption><b>第 3 页</b><i>270×1920</i></figcaption>
-  </button><button class="shot" data-open="douyin-p4" style="width:270px">
-    <img src="platform-demos/shots/douyin-p4.png" alt="douyin 第 4 页" loading="lazy">
-    <figcaption><b>第 4 页</b><i>270×1920</i></figcaption>
-  </button></div>
-  </section><section class="panel" data-panel="qq">
-    <aside class="spec">
-      <h3>QQ</h3>
-      <div class="sub2">群分享卡片</div>
-      <div class="ratio">1:1</div>
-      <div class="cap">1080 × 1080 px</div>
-      <dl>
-        <dt>共 5 页</dt>
-        <dd>15 条全部上版，按实测高度动态分页</dd>
-        <dt>正文</dt>
-        <dd>42px / 行高 1.55</dd>
-        <dt>安全区</dt>
-        <dd>上 64 · 下 56<br>左 72 · 右 72</dd>
-        <dt>来源标注</dt>
-        <dd>每条末尾小字，取自原文署名；无署名时标数据链路</dd>
-      </dl>
-      <div class="note">缩到 200px 宽仍要认得出标题</div>
-    </aside>
-    <div class="strip"><button class="shot" data-open="qq-cover" style="width:340px">
-    <img src="platform-demos/shots/qq-cover.png" alt="qq 封面" loading="lazy">
-    <figcaption><b>封面</b><i>340×1080</i></figcaption>
-  </button><button class="shot" data-open="qq-p2" style="width:340px">
-    <img src="platform-demos/shots/qq-p2.png" alt="qq 第 2 页" loading="lazy">
-    <figcaption><b>第 2 页</b><i>340×1080</i></figcaption>
-  </button><button class="shot" data-open="qq-p3" style="width:340px">
-    <img src="platform-demos/shots/qq-p3.png" alt="qq 第 3 页" loading="lazy">
-    <figcaption><b>第 3 页</b><i>340×1080</i></figcaption>
-  </button><button class="shot" data-open="qq-p4" style="width:340px">
-    <img src="platform-demos/shots/qq-p4.png" alt="qq 第 4 页" loading="lazy">
-    <figcaption><b>第 4 页</b><i>340×1080</i></figcaption>
-  </button><button class="shot" data-open="qq-p5" style="width:340px">
-    <img src="platform-demos/shots/qq-p5.png" alt="qq 第 5 页" loading="lazy">
-    <figcaption><b>第 5 页</b><i>340×1080</i></figcaption>
-  </button></div>
-  </section>
+1. 中东部大范围雨雪冰冻天气开启多地气温将全天处于冰点之下
+   中新网 · 09:30
+2. “星星很大”的云南丽江进入最佳观星季 10条观星线路供选
+   中新网 · 09:23
+3. 以技赋能自贸港海南多举措锻造高素质产业技能人才
+   中新网 · 09:23
+4. 王毅会见英国首相国家安全事务顾问鲍威尔
+   中新网 · 23:37
+5. 中国官方连打“虎”：王晓东被“双开”、朱昌杰被开除党籍
+   中新网 · 23:34
+6. 中国装备打通东南亚最长铁路隧道
+   中新网 · 23:31
+7. 日本拟大幅增加未来5年防卫预算
+   中新网 · 23:39
+8. 内地与澳门“跨境支付通”12月14日上线支持双向即时跨境转账
+   中新网 · 23:40
+9. 港股IPO募资额有望创近五年新高 “A+H”上市公司进一步扩容
+   36氪 · 09:30
+10. 多家PCB设备行业公司称下半年订单量普遍好于上半年部分订单已排产至2027年底
+   36氪 · 09:19
+11. 纳斯达克：Anthropic、通用汽车、希尔顿、金佰利、Medline获纳入纳斯达克100指数
+   36氪 · 09:09
+12. 价值约 24 亿美元：Anthropic 联合创始人宣布向近 2000 万美国儿童赠股
+   IT之家 · 09:30
+13. 厦门翔安国际机场已具备投用条件，计划明年 1 月 21 日投入运营
+   IT之家 · 09:26
+14. 抖音持续打击治理色情低俗内容：今年累计配合有关部门抓获 214 人，月均处置 38.2 万条违规信息
+   IT之家 · 09:18
+15. 专家谈AI三重风险提倡“敏捷治理”
+   中新网 · 23:36
+16. 世界花样滑冰大奖赛总决赛决出五金美国选手马里宁夺四连冠
+   中新网 · 00:45</pre>
+      </div>
+      <p class="hint">纯文本，没有排版符号，粘进微信群、QQ 群、小红书评论区都不会散。</p>
+    </div>
+    <div>
+      <h2>接口</h2>
+      <table>
+        <tr><th>端点</th><th>说明</th></tr>
+        <tr><td><code>/v1/daily</code></td><td>今日要闻 JSON，支持 <kbd>limit</kbd> <kbd>channel</kbd> <kbd>source</kbd> <kbd>q</kbd></td></tr>
+        <tr><td><code>/v1/daily?encoding=text</code></td><td>纯文本，可直接转发</td></tr>
+        <tr><td><code>/v1/daily?encoding=image</code></td><td>封面 PNG，加 <kbd>platform=qq</kbd> 换平台</td></tr>
+        <tr><td><code>/v1/sources</code></td><td>信源清单与本次抓取失败情况</td></tr>
+        <tr><td><code>/v1/meta</code></td><td>生成时间、条数、统计</td></tr>
+        <tr><td><code>/v1/platforms</code></td><td>四平台规格</td></tr>
+      </table>
+      <p class="hint">本地跑起来：<kbd>npm run serve</kbd>，默认 4321 端口。所有接口带 CORS，网页和机器人可直接调。</p>
+    </div>
+  </div>
+</section>
 
-  <footer class="foot">
-    <span>正文与热榜来自 60s 开放 API（github.com/vikiboss/60s）；每条来源为原文署名，无署名时标数据链路</span>
-    <span>页面高度按浏览器实测像素分页 · 点图查看原尺寸</span>
-  </footer>
+<section class="block">
+  <h2>接进群</h2>
+  <div class="groups">
+    <div class="group">
+      <h4>QQ 群 <span>KOISHI + ONEBOT</span></h4>
+      <div class="way">仓库里的 <b>koishi/</b> 是标准 koishi 插件。群里发 <b>/60s</b> 出图，<b>/60s text</b> 出文字，也可以开定时推送。</div>
+      <ol>
+        <li>装 koishi，接 OneBot 适配器（NapCat / Lagrange）</li>
+        <li>把 koishi 目录放进插件路径，重启</li>
+        <li>群里发 /60s 试一下</li>
+      </ol>
+      <span class="flag ok">可直接接入</span>
+    </div>
+    <div class="group">
+      <h4>微信群 <span>企微机器人 / WEBHOOK</span></h4>
+      <div class="way">个人微信群没有开放接口。可行的是<b>企业微信群机器人</b>：建群 → 添加机器人 → 复制 webhook → 填进 <b>config.json</b>，<kbd>npm run push</kbd> 就会把图和文案发进去。个人群只能手动转发。</div>
+      <ol>
+        <li>企业微信群 → 群机器人 → 复制 Webhook</li>
+        <li>写进 config.json 的 webhooks 数组</li>
+        <li>npm run push 推送当天内容</li>
+      </ol>
+      <span class="flag ok">企微可直接接入</span>
+    </div>
+    <div class="group">
+      <h4>小红书群 <span>无开放接口</span></h4>
+      <div class="way">小红书没有面向个人开发者的群消息接口，号称能自动发的基本都是模拟登录，容易封号。可行的是<b>半自动</b>：这里的 3:4 图正好是笔记规格，存图发笔记，群里顺手分享。</div>
+      <ol>
+        <li>从「小红书」面板存封面和内页</li>
+        <li>发笔记（首图用封面，内页按顺序）</li>
+        <li>群消息用「群消息文案」那段纯文本</li>
+      </ol>
+      <span class="flag half">半自动</span>
+    </div>
+    <div class="group">
+      <h4>抖音群 <span>无开放接口</span></h4>
+      <div class="way">抖音群同样没有开放接口。9:16 图对应图文模式，可存图发图文作品，再用群消息文案在群里说一句。「抖音」面板的图已经避开底部操作栏和右侧按钮列。</div>
+      <ol>
+        <li>存 9:16 的图，发图文作品</li>
+        <li>群里用纯文本文案带上话题</li>
+      </ol>
+      <span class="flag half">半自动</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    标题与导语抓自新闻机构自己发布的 RSS：中新网、36氪、IT之家、Solidot。<br>
+    未改写原文、未编造来源；抓取失败的源会在 /v1/sources 里列出来。
+  </div>
+  <div style="text-align:right">
+    标题与导语均抓自新闻机构自己发布的 RSS，未改写、未编造；每条附原文链接<br>
+    <a href="https://github.com/Alanze/daily-heat">github.com/Alanze/daily-heat</a>
+  </div>
+</footer>
+
 </div>
-
-<div class="lightbox" id="lb" data-open="false"><img alt=""></div>
-
 <script>
-const tabs = [...document.querySelectorAll('.tab')]
-const panels = [...document.querySelectorAll('.panel')]
+const tabs = document.querySelectorAll('.tab')
 tabs.forEach((tab) => {
   tab.addEventListener('click', () => {
-    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)))
-    panels.forEach((p) => {
-      p.dataset.active = String(p.dataset.panel === tab.dataset.tab)
+    tabs.forEach((other) => other.setAttribute('aria-selected', String(other === tab)))
+    document.querySelectorAll('.panel').forEach((panel) => {
+      panel.dataset.active = String(panel.dataset.platform === tab.dataset.target)
     })
   })
 })
-const lb = document.getElementById('lb')
-const lbImg = lb.querySelector('img')
-document.querySelectorAll('.shot').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    lbImg.src = btn.querySelector('img').src
-    lb.dataset.open = 'true'
-  })
-})
-lb.addEventListener('click', () => (lb.dataset.open = 'false'))
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') lb.dataset.open = 'false'
+
+const copyBtn = document.querySelector('[data-copy]')
+copyBtn?.addEventListener('click', async () => {
+  const text = document.getElementById('share').textContent
+  try {
+    await navigator.clipboard.writeText(text)
+    copyBtn.dataset.done = 'true'
+    copyBtn.textContent = '已复制'
+    setTimeout(() => {
+      copyBtn.dataset.done = 'false'
+      copyBtn.textContent = '复制'
+    }, 1600)
+  } catch {
+    copyBtn.textContent = '请手动选中复制'
+  }
 })
 </script>
 </body>

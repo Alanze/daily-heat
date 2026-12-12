@@ -10,3 +10,4 @@ data/cache/*.json
 polish-shots/
 data/probe/
 data/measure.json
+config.json

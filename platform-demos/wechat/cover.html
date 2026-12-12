@@ -6,7 +6,7 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-  --body:36px;
+  --body:32px;
   --pad-t:60px;
   --pad-r:68px;
   --pad-b:48px;
@@ -18,37 +18,39 @@
 .page{width:100%;height:100%;display:flex;flex-direction:column;color:#14130F;background:var(--paper);
   padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.brand{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.16);letter-spacing:-0.02em;line-height:1}
+.brand{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.22);letter-spacing:-0.01em;line-height:1;font-weight:500}
 .brand em{font-style:normal;color:var(--accent)}
 .stamp{text-align:right;font-family:Georgia,"Times New Roman",serif}
-.stamp .d{font-size:calc(var(--body) * 1.5);line-height:1;letter-spacing:-0.02em}
-.stamp .w{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.44);letter-spacing:0.14em;color:#5B574C;margin-top:8px}
-.rule{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:calc(var(--body) * 0.62)}
-.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--body) * 0.4);
-  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);letter-spacing:0.1em;color:#5B574C}
-.label{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.32em;color:var(--accent);
-  margin-top:calc(var(--body) * 0.7)}
-.lead{margin-top:calc(var(--body) * 0.36);font-size:calc(var(--body) * 1.2);line-height:1.45;font-weight:400;
-  letter-spacing:0.004em}
-.items{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:calc(var(--body) * 0.8);
-  border-top:1px solid var(--hair);padding-top:calc(var(--body) * 0.2)}
-.item{display:flex;gap:calc(var(--body) * 0.42);padding:calc(var(--body) * 0.34) 0}
-.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.48);color:var(--accent);
-  min-width:calc(var(--body) * 0.78);padding-top:calc(var(--body) * 0.2);letter-spacing:0.02em}
+.stamp .d{font-size:calc(var(--body) * 1.44);line-height:1;letter-spacing:-0.02em}
+.stamp .w{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.42);letter-spacing:0.14em;color:#5B574C;margin-top:7px}
+.rule{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:calc(var(--body) * 0.6)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--body) * 0.38);
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.44);letter-spacing:0.08em;color:#5B574C}
+.label{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.48);letter-spacing:0.3em;color:var(--accent);
+  margin-top:calc(var(--body) * 0.66)}
+.lead{margin-top:calc(var(--body) * 0.34);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.14);
+  line-height:1.42;font-weight:500;letter-spacing:0.004em}
+.lead-det{margin-top:calc(var(--body) * 0.22);font-size:calc(var(--body) * 0.82);line-height:1.6;color:#4A4740}
+.items{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:calc(var(--body) * 0.72);
+  border-top:1px solid var(--hair);padding-top:calc(var(--body) * 0.1)}
+.item{display:flex;gap:calc(var(--body) * 0.4);padding:calc(var(--body) * 0.36) 0;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.46);color:var(--accent);
+  min-width:calc(var(--body) * 0.72);padding-top:calc(var(--body) * 0.1);letter-spacing:0.02em}
 .item .txt{flex:1}
-.item p{font-size:var(--body);line-height:1.55;line-break:strict}
-.item .src{margin-top:calc(var(--body) * 0.16)}
-.strip{margin-top:calc(var(--body) * 0.6);border-top:2px solid #14130F;padding-top:calc(var(--body) * 0.34);
-  display:flex;align-items:baseline;gap:calc(var(--body) * 0.7);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.strip .city{font-size:calc(var(--body) * 0.72)}
-.strip .temp{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 1.24);line-height:1}
-.strip .deg{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:0.42em;vertical-align:super;line-height:0;margin-left:2px}
-.strip .cond{font-size:calc(var(--body) * 0.46);color:#5B574C;letter-spacing:0.03em;line-height:1.6}
-.strip .aqi{margin-left:auto;text-align:right;font-size:calc(var(--body) * 0.42);color:#5B574C;letter-spacing:0.03em}
-.strip .aqi b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.82);color:#14130F;font-weight:400}
-.foot{margin-top:calc(var(--body) * 0.46);display:flex;justify-content:space-between;align-items:flex-end;
-  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.4);color:#8B8577;letter-spacing:0.04em}
-.foot .spec{opacity:0.8}
+.item .ttl{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:var(--body);line-height:1.44;font-weight:500;line-break:strict}
+.item .det{margin-top:calc(var(--body) * 0.2);font-size:calc(var(--body) * 0.78);line-height:1.64;
+  color:#4A4740;line-break:strict}
+.item .src{display:block;margin-top:calc(var(--body) * 0.22);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:calc(var(--body) * 0.5);color:#7A7568;letter-spacing:0.03em;line-height:1.4}
+.bar{margin-top:auto;padding-top:calc(var(--body) * 0.3);border-top:2px solid #14130F;padding-top:calc(var(--body) * 0.3);
+  display:flex;align-items:baseline;gap:calc(var(--body) * 0.6);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:calc(var(--body) * 0.44);color:#5B574C;letter-spacing:0.04em}
+.bar b{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.62);color:#14130F;font-weight:400;
+  letter-spacing:0;margin-right:calc(var(--body) * 0.14)}
+.bar .right{margin-left:auto;text-align:right;color:#8B8577}
+.foot{margin-top:calc(var(--body) * 0.38);display:flex;justify-content:space-between;align-items:baseline;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.38);color:#8B8577;letter-spacing:0.04em}
 
 .src{display:inline-block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);
   color:#7A7568;letter-spacing:0.04em;line-height:1.5;white-space:nowrap}
@@ -74,28 +76,49 @@
 <div class="page">
   <div class="head">
     <div class="brand">每日<em>热度</em></div>
-    <div class="stamp"><div class="d">12.11</div><div class="w">五</div></div>
+    <div class="stamp"><div class="d">12.12</div><div class="w">六</div></div>
   </div>
   <div class="rule"></div>
-  <div class="meta"><span>今日要闻</span><span>丙午年十一月初四</span></div>
+  <div class="meta"><span>今日要闻</span><span>星期六 · 09:40</span></div>
   <div class="label">今日头条</div>
-  <h2 class="lead">中央气象台：12 日至 15 日，山西、山东等地有大到暴雪，河南、湖北局地大暴雪，湖北、湖南、贵州等地有冻雨或冰粒</h2>
-  <div style="margin-top:calc(var(--body) * 0.18)"><span class="src ">— 中央气象台</span></div>
-  <div class="items" style="justify-content:space-between;">
+  <h2 class="lead">中东部大范围雨雪冰冻天气开启多地气温将全天处于冰点之下</h2>
+  <p class="lead-det">中国天气网讯今天(12月12日)，受新一股冷空气影响，中东部大范围雨雪冰冻天气开启。</p>
+  <span class="src" style="margin-top:calc(var(--body) * 0.2)">中新网 · 要闻 · 09:30</span>
+  <div class="items" style="">
     <div class="item"><span class="no">02</span>
-    <div class="txt"><p>发改委：12 月 10 日 24 时国内成品油价格不作调整，是今年第三次调价搁浅</p><span class="src ">— 发改委</span></div></div><div class="item"><span class="no">03</span>
-    <div class="txt"><p>中央定调明年继续 &quot;国补&quot;，专家称补贴范围有望扩容，家政、养老、文旅都可考虑纳入，不同地区配额可进一步优化</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">04</span>
-    <div class="txt"><p>中央明确明年继续提高城乡居民和退休人员养老金，提高劳动报酬和居民收入 “两个比重”</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">05</span>
-    <div class="txt"><p>中汽协：前 11 个月我国汽车出口量首次突破 1000 万辆，其中新能源汽车出口占比过半</p><span class="src ">— 中汽协</span></div></div>
+    <div class="txt">
+      <p class="ttl">“星星很大”的云南丽江进入最佳观星季 10条观星线路供选</p>
+      <p class="det">11日，“舍不得的丽江·星星很大的地方”2026年观星季在云南省丽江市玉龙雪山甘海子启动。</p>
+      <span class="src">中新网 · 要闻 · 09:23</span>
+    </div></div><div class="item"><span class="no">03</span>
+    <div class="txt">
+      <p class="ttl">以技赋能自贸港海南多举措锻造高素质产业技能人才</p>
+      <p class="det">在海南自贸港加快高质量发展进程中，一套系统培育、畅通成长、激励创新的技能人才培育布局正在落地。</p>
+      <span class="src">中新网 · 要闻 · 09:23</span>
+    </div></div><div class="item"><span class="no">04</span>
+    <div class="txt">
+      <p class="ttl">王毅会见英国首相国家安全事务顾问鲍威尔</p>
+      
+      <span class="src">中新网 · 国内 · 23:37</span>
+    </div></div><div class="item"><span class="no">05</span>
+    <div class="txt">
+      <p class="ttl">中国官方连打“虎”：王晓东被“双开”、朱昌杰被开除党籍</p>
+      <p class="det">中央纪委国家监委11日通报连打“虎”。其中，十四届全国政协原常委、农业和农村委员会原副主任王晓东严重违纪违法被开除党籍和公职，新疆维吾尔自治区政…</p>
+      <span class="src">中新网 · 国内 · 23:34</span>
+    </div></div><div class="item"><span class="no">06</span>
+    <div class="txt">
+      <p class="ttl">中国装备打通东南亚最长铁路隧道</p>
+      <p class="det">从突发涌水、岩爆到高温高湿，中国自主研制的两台大型掘进机在马来西亚半岛的群山中克服多重地质和气候挑战，打通了东南亚最长的铁路隧道——云顶隧道。</p>
+      <span class="src">中新网 · 国内 · 23:31</span>
+    </div></div>
   </div>
-  <div class="strip">
-    <span class="city">上海市</span>
-    <span class="temp">10<sup class="deg">°</sup></span>
-    <span class="cond">多云<br>东北风 3-4</span>
-    <span class="aqi"><b>33</b>空气 优</span>
+  <div class="bar">
+    <span><b>16</b>条</span>
+    <span><b>3</b>家媒体</span>
+    <span class="right">更新于 09:40</span>
   </div>
   <footer class="foot">
-    <span>数据来源 · 60s 开放 API</span>
+    <span>标题与导语来自各媒体 RSS</span>
     <span>第 1 页 / 共 3 页</span>
   </footer>
 </div>

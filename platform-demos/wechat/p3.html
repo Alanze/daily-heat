@@ -6,7 +6,7 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-  --body:36px;
+  --body:32px;
   --pad-t:60px;
   --pad-r:68px;
   --pad-b:48px;
@@ -18,37 +18,39 @@
 .page{width:100%;height:100%;display:flex;flex-direction:column;color:#14130F;background:var(--paper);
   padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.brand{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.16);letter-spacing:-0.02em;line-height:1}
+.brand{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.22);letter-spacing:-0.01em;line-height:1;font-weight:500}
 .brand em{font-style:normal;color:var(--accent)}
 .stamp{text-align:right;font-family:Georgia,"Times New Roman",serif}
-.stamp .d{font-size:calc(var(--body) * 1.5);line-height:1;letter-spacing:-0.02em}
-.stamp .w{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.44);letter-spacing:0.14em;color:#5B574C;margin-top:8px}
-.rule{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:calc(var(--body) * 0.62)}
-.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--body) * 0.4);
-  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);letter-spacing:0.1em;color:#5B574C}
-.label{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.32em;color:var(--accent);
-  margin-top:calc(var(--body) * 0.7)}
-.lead{margin-top:calc(var(--body) * 0.36);font-size:calc(var(--body) * 1.2);line-height:1.45;font-weight:400;
-  letter-spacing:0.004em}
-.items{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:calc(var(--body) * 0.8);
-  border-top:1px solid var(--hair);padding-top:calc(var(--body) * 0.2)}
-.item{display:flex;gap:calc(var(--body) * 0.42);padding:calc(var(--body) * 0.34) 0}
-.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.48);color:var(--accent);
-  min-width:calc(var(--body) * 0.78);padding-top:calc(var(--body) * 0.2);letter-spacing:0.02em}
+.stamp .d{font-size:calc(var(--body) * 1.44);line-height:1;letter-spacing:-0.02em}
+.stamp .w{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.42);letter-spacing:0.14em;color:#5B574C;margin-top:7px}
+.rule{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:calc(var(--body) * 0.6)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--body) * 0.38);
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.44);letter-spacing:0.08em;color:#5B574C}
+.label{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.48);letter-spacing:0.3em;color:var(--accent);
+  margin-top:calc(var(--body) * 0.66)}
+.lead{margin-top:calc(var(--body) * 0.34);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.14);
+  line-height:1.42;font-weight:500;letter-spacing:0.004em}
+.lead-det{margin-top:calc(var(--body) * 0.22);font-size:calc(var(--body) * 0.82);line-height:1.6;color:#4A4740}
+.items{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:calc(var(--body) * 0.72);
+  border-top:1px solid var(--hair);padding-top:calc(var(--body) * 0.1)}
+.item{display:flex;gap:calc(var(--body) * 0.4);padding:calc(var(--body) * 0.36) 0;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.46);color:var(--accent);
+  min-width:calc(var(--body) * 0.72);padding-top:calc(var(--body) * 0.1);letter-spacing:0.02em}
 .item .txt{flex:1}
-.item p{font-size:var(--body);line-height:1.55;line-break:strict}
-.item .src{margin-top:calc(var(--body) * 0.16)}
-.strip{margin-top:calc(var(--body) * 0.6);border-top:2px solid #14130F;padding-top:calc(var(--body) * 0.34);
-  display:flex;align-items:baseline;gap:calc(var(--body) * 0.7);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.strip .city{font-size:calc(var(--body) * 0.72)}
-.strip .temp{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 1.24);line-height:1}
-.strip .deg{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:0.42em;vertical-align:super;line-height:0;margin-left:2px}
-.strip .cond{font-size:calc(var(--body) * 0.46);color:#5B574C;letter-spacing:0.03em;line-height:1.6}
-.strip .aqi{margin-left:auto;text-align:right;font-size:calc(var(--body) * 0.42);color:#5B574C;letter-spacing:0.03em}
-.strip .aqi b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.82);color:#14130F;font-weight:400}
-.foot{margin-top:calc(var(--body) * 0.46);display:flex;justify-content:space-between;align-items:flex-end;
-  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.4);color:#8B8577;letter-spacing:0.04em}
-.foot .spec{opacity:0.8}
+.item .ttl{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:var(--body);line-height:1.44;font-weight:500;line-break:strict}
+.item .det{margin-top:calc(var(--body) * 0.2);font-size:calc(var(--body) * 0.78);line-height:1.64;
+  color:#4A4740;line-break:strict}
+.item .src{display:block;margin-top:calc(var(--body) * 0.22);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:calc(var(--body) * 0.5);color:#7A7568;letter-spacing:0.03em;line-height:1.4}
+.bar{margin-top:auto;padding-top:calc(var(--body) * 0.3);border-top:2px solid #14130F;padding-top:calc(var(--body) * 0.3);
+  display:flex;align-items:baseline;gap:calc(var(--body) * 0.6);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:calc(var(--body) * 0.44);color:#5B574C;letter-spacing:0.04em}
+.bar b{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.62);color:#14130F;font-weight:400;
+  letter-spacing:0;margin-right:calc(var(--body) * 0.14)}
+.bar .right{margin-left:auto;text-align:right;color:#8B8577}
+.foot{margin-top:calc(var(--body) * 0.38);display:flex;justify-content:space-between;align-items:baseline;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.38);color:#8B8577;letter-spacing:0.04em}
 
 .src{display:inline-block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);
   color:#7A7568;letter-spacing:0.04em;line-height:1.5;white-space:nowrap}
@@ -74,21 +76,42 @@
 <div class="page">
   <div class="head">
     <div class="brand">每日<em>热度</em></div>
-    <div class="stamp"><div class="d">12.11</div><div class="w">五</div></div>
+    <div class="stamp"><div class="d">12.12</div><div class="w">六</div></div>
   </div>
   <div class="rule"></div>
-  <div class="meta"><span>今日要闻</span><span>第 12 — 15 条</span></div>
+  <div class="meta"><span>今日要闻</span><span>12 — 16 条</span></div>
   
-  <div class="items" style="margin-top:calc(var(--body) * 0.5);border-top:0;justify-content:space-between;">
+  <div class="items" style="margin-top:calc(var(--body) * 0.44);border-top:0;">
     <div class="item"><span class="no">12</span>
-    <div class="txt"><p>高市被列为《福布斯》“全球最具影响力女性” 榜首，欧盟冯德莱恩第二，意总理第三</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">13</span>
-    <div class="txt"><p>美联储如期加息 25 个基点，点阵图预计明年或再加息两次</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">14</span>
-    <div class="txt"><p>黄仁勋基本年薪降至 1 美元，丧失价值上亿美元期权；英伟达临时 CEO 任职 11 天，报酬达 2025 万美元</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">15</span>
-    <div class="txt"><p>美国众议院通过法案，限制在职总统、副总统等新购入个股；特朗普名下账户 9 月被披露 751 笔证券交易，2025 年超 2.1 万笔</p><span class="src ">— 60s 早报</span></div></div>
+    <div class="txt">
+      <p class="ttl">价值约 24 亿美元：Anthropic 联合创始人宣布向近 2000 万美国儿童赠股</p>
+      <p class="det">Anthropic 联合创始人、首席算力官汤姆 · 布朗（Tom Brown）昨日（12 月 11 日周五）在 X 平台发布推文， 宣布与妻子米…</p>
+      <span class="src">IT之家 · 科技 · 09:30</span>
+    </div></div><div class="item"><span class="no">13</span>
+    <div class="txt">
+      <p class="ttl">厦门翔安国际机场已具备投用条件，计划明年 1 月 21 日投入运营</p>
+      
+      <span class="src">IT之家 · 科技 · 09:26</span>
+    </div></div><div class="item"><span class="no">14</span>
+    <div class="txt">
+      <p class="ttl">抖音持续打击治理色情低俗内容：今年累计配合有关部门抓获 214 人，月均处置 38.2 万条违规信息</p>
+      <p class="det">据抖音黑板报，近期平台色情低俗违规行为不断演变，呈现出团伙化、跨境化特征，违规链条日趋复杂。对此，抖音持续升级治理能力，压缩违规内容生存空间。</p>
+      <span class="src">IT之家 · 科技 · 09:18</span>
+    </div></div><div class="item"><span class="no">15</span>
+    <div class="txt">
+      <p class="ttl">专家谈AI三重风险提倡“敏捷治理”</p>
+      <p class="det">清华大学教授、苏世民书院院长、人工智能国际治理研究院院长薛澜11日在浙江杭州接受中新社采访时表示，当前人工智能(AI)存在三重风险，即恶意使用风…</p>
+      <span class="src">中新网 · 社会 · 23:36</span>
+    </div></div><div class="item"><span class="no">16</span>
+    <div class="txt">
+      <p class="ttl">世界花样滑冰大奖赛总决赛决出五金美国选手马里宁夺四连冠</p>
+      <p class="det">2026—2027赛季国际滑联世界花样滑冰大奖赛总决赛11日在重庆进入第二个比赛日。美国选手伊利亚·马里宁在成年组男子单人滑中实现大奖赛总决赛四连冠。</p>
+      <span class="src">中新网 · 体育 · 00:45</span>
+    </div></div>
   </div>
   
   <footer class="foot">
-    <span>数据来源 · 60s 开放 API</span>
+    <span>标题与导语来自各媒体 RSS</span>
     <span>第 3 页 / 共 3 页</span>
   </footer>
 </div>

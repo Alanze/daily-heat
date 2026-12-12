@@ -113,6 +113,53 @@ export async function getJson(apiPath, options = {}) {
   throw new Error(`all instances failed for ${apiPath}`)
 }
 
+/**
+ * 通用文本抓取（RSS / XML / HTML），带 TTL 缓存与重试。
+ * 与 60s 实例池无关——新闻站是各自独立的域名，不该走那套回退逻辑。
+ */
+export async function getText(url, options = {}) {
+  const { ttl = 12 * 60_000, timeout = 15_000, force = false, retry = 2 } = options
+  const key = `feed-${url.replace(/[^a-zA-Z0-9]+/g, '_').slice(-72)}`
+
+  if (!force) {
+    const cached = await readCache(key)
+    if (cached && Date.now() - cached.fetchedAt < ttl && cached.payload?.text) {
+      return cached.payload.text
+    }
+  }
+
+  let lastError = null
+  for (let attempt = 0; attempt <= retry; attempt += 1) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), timeout)
+    try {
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: {
+          accept: 'application/rss+xml, application/xml, text/xml, application/atom+xml, */*',
+          'accept-language': 'zh-CN,zh;q=0.9',
+          'user-agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+        },
+      })
+      if (!res.ok) throw new Error(`http-${res.status}`)
+      const text = await res.text()
+      if (!text || text.length < 80) throw new Error('empty-body')
+      await writeCache(key, { key, url, fetchedAt: Date.now(), payload: { text } })
+      return text
+    } catch (error) {
+      lastError = error
+      if (attempt < retry) await sleep(400 * (attempt + 1))
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  const stale = await readCache(key)
+  if (stale?.payload?.text) return stale.payload.text
+  throw new Error(lastError?.name === 'AbortError' ? 'timeout' : String(lastError?.message || lastError))
+}
+
 /** 兼容两种返回信封：{code:200,data} 与 {status:200,msg,data} */
 export function unwrap(response) {
   const body = response && response.payload ? response.payload : response

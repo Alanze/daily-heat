@@ -14,8 +14,9 @@ export const PLATFORMS = {
     sub: '公众号图文 / 朋友圈组图',
     canvas: { width: 1080, height: 1440 },
     safe: { top: 60, right: 68, bottom: 48, left: 68 },
-    body: 36,
+    body: 32,
     ratioNote: '3:4',
+    maxPages: 3,
     copy: '长图内嵌不变形，适合一次看完',
   },
   xhs: {
@@ -24,8 +25,9 @@ export const PLATFORMS = {
     sub: '笔记首图 / 轮播',
     canvas: { width: 1080, height: 1440 },
     safe: { top: 64, right: 76, bottom: 56, left: 76 },
-    body: 36,
+    body: 32,
     ratioNote: '3:4',
+    maxPages: 4,
     copy: '轮播首图带钩子，内页逐条展开',
   },
   douyin: {
@@ -35,8 +37,9 @@ export const PLATFORMS = {
     canvas: { width: 1080, height: 1920 },
     // 底部 400px 被文案/音乐/操作栏遮挡，右侧 170px 是点赞按钮列
     safe: { top: 180, right: 170, bottom: 340, left: 72 },
-    body: 44,
+    body: 38,
     ratioNote: '9:16',
+    maxPages: 5,
     // 9:16 竖屏：大标题会吃掉半屏，改成一屏放五条，靠字号而不是标题撑视觉
     coverLead: false,
     copy: '字号放大一档，单屏三条不抢注意力',
@@ -47,22 +50,35 @@ export const PLATFORMS = {
     sub: '群分享卡片',
     canvas: { width: 1080, height: 1080 },
     safe: { top: 64, right: 72, bottom: 56, left: 72 },
-    body: 42,
+    body: 36,
     ratioNote: '1:1',
-    // 群卡片缩略到 200px 宽，天气与远景信息在这个尺寸下不可读，省掉
-    showWeather: false,
+    // 群里发出去就是一张缩略图，没人翻六页；只出速览卡，余下条目给网页版链接
+    maxPages: 1,
+    coverLead: false,
+    showDetail: false,
     copy: '缩到 200px 宽仍要认得出标题',
   },
 }
 
 export const platformList = Object.values(PLATFORMS)
 
-/** 单条新闻的预估高度（px）：按字宽折算行数，再加来源注与上下留白 */
+/**
+ * 单条新闻的预估高度（px）：标题行 + 导语行 + 来源行 + 上下留白。
+ * 只在拿不到真实测量值时用，正常链路走 measure.mjs 的实测高度。
+ */
 function estimateHeight(entry, platform, widthCap, scale = 1) {
   const { body } = platform
-  const charsPerLine = Math.max(6, Math.floor(widthCap / (body * scale)))
-  const lines = Math.ceil(String(entry.text).length / charsPerLine)
-  return lines * body * scale * 1.5 + body * 1.35
+  const b = body * scale
+  const titleLines = Math.ceil(String(entry.text || '').length / Math.max(6, Math.floor(widthCap / b)))
+  const detLines = entry.detail
+    ? Math.ceil(String(entry.detail).length / Math.max(6, Math.floor(widthCap / (b * 0.78))))
+    : 0
+  return (
+    titleLines * b * 1.44 +
+    (detLines ? detLines * b * 0.78 * 1.64 + b * 0.2 : 0) +
+    b * 0.42 * 1.4 +
+    b * 0.24 + b * 0.72
+  )
 }
 
 /**
@@ -78,26 +94,28 @@ export function paginateByHeight(news = [], platform, metrics = null) {
     const { availCover, availList, heights } = metrics
     const usesLead = platform.coverLead !== false
 
-    const fill = (indexes, limit, target) => {
-      const out = []
-      let cur = []
-      let used = 0
-      for (const idx of indexes) {
-        const h = heights[idx]
-        if (cur.length && (used + h > limit || (target && used >= target))) {
-          out.push(cur)
-          cur = []
-          used = 0
-        }
-        cur.push(idx)
-        used += h
+    /**
+     * 先按高度估出页数，再按条数均分，最后校验不溢出——溢出就加一页重来。
+     * 纯按高度均分会算出「前几页满、末页只剩一条」，读者翻到最后一页会觉得被糊弄。
+     */
+    const balance = (indexes, limit) => {
+      if (!indexes.length) return []
+      const totalH = indexes.reduce((sum, i) => sum + heights[i], 0)
+      let pageCount = Math.max(1, Math.ceil(totalH / limit))
+
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        const chunk = Math.ceil(indexes.length / pageCount)
+        const out = []
+        for (let i = 0; i < indexes.length; i += chunk) out.push(indexes.slice(i, i + chunk))
+        const overflow = out.some((page) => page.reduce((sum, i) => sum + heights[i], 0) > limit)
+        if (!overflow) return out
+        pageCount += 1
       }
-      if (cur.length) out.push(cur)
-      return out
+      return [indexes] // 兜底：实在切不开就一页装完
     }
 
     // 封面：头条占位已由 availCover 扣掉，这里只装正文；无头条时直接用内页容量
-    const coverLimit = usesLead ? availCover : availList
+    const coverLimit = (usesLead ? availCover : availList) * 0.94
     const coverIdx = []
     let used = 0
     for (let i = usesLead ? 1 : 0; i < news.length; i += 1) {
@@ -108,10 +126,7 @@ export function paginateByHeight(news = [], platform, metrics = null) {
 
     const restIdx = []
     for (let i = coverIdx[coverIdx.length - 1] + 1; i < news.length; i += 1) restIdx.push(i)
-    const restSum = restIdx.reduce((sum, i) => sum + heights[i], 0)
-    const restPages = Math.max(1, Math.ceil(restSum / availList))
-    const target = restSum / restPages
-    const packed = restIdx.length ? fill(restIdx, availList, target) : []
+    const packed = balance(restIdx, availList)
 
     const pages = [
       { rows: coverIdx.map((i) => news[i]), lead: usesLead ? news[0] : null, isCover: true },
@@ -126,9 +141,9 @@ export function paginateByHeight(news = [], platform, metrics = null) {
   const listWidth = innerW - body * 1.2 // 序号列 + 间距
   const headerH = body * 1.16 + body * 0.46 + 66
   const footerH = body * 0.4 + 26
-  const stripH = platform.showWeather === false ? 0 : body * 1.6 + 46
+  // 信源条只占封面，内页不扣这部分高度
+  const stripH = body * 1.0 + 44
   const avail = canvas.height - safe.top - safe.bottom - headerH - footerH
-  // 天气条只占封面，内页不扣这部分高度
   const coverLimit = (avail - stripH) * 0.95
   const listLimit = avail * 0.96
 

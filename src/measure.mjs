@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core'
 import { rootDir } from './lib/http.mjs'
 import { PLATFORMS } from './lib/platforms.mjs'
 import { sheet } from './render/kit.mjs'
-import { platformCss, platformHead, strip, footer, itemMarkup } from './render/templates/platform.mjs'
+import { platformCss, platformHead, sourceBar, footer, itemMarkup } from './render/templates/platform.mjs'
 
 /**
  * 用浏览器实测每个平台的可用高度与每条新闻的真实排版高度。
@@ -31,7 +31,7 @@ function probeHtml(key, platform, digest, kind) {
   <div class="items" id="slot" ${kind === 'cover' ? '' : 'style="margin-top:calc(var(--body) * 0.5);border-top:0"'}>
     ${sample.slice(0, 1).map((e, i) => itemMarkup(e, i + 1)).join('')}
   </div>
-  ${kind === 'cover' && platform.showWeather !== false ? strip(digest.weather) : ''}
+  ${kind === 'cover' ? sourceBar(digest) : ''}
   ${footer(platform, 3, 1)}
 </div>
 <div id="measure">${measureList}</div>`

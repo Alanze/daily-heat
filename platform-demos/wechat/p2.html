@@ -6,7 +6,7 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-  --body:36px;
+  --body:32px;
   --pad-t:60px;
   --pad-r:68px;
   --pad-b:48px;
@@ -18,37 +18,39 @@
 .page{width:100%;height:100%;display:flex;flex-direction:column;color:#14130F;background:var(--paper);
   padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.brand{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.16);letter-spacing:-0.02em;line-height:1}
+.brand{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.22);letter-spacing:-0.01em;line-height:1;font-weight:500}
 .brand em{font-style:normal;color:var(--accent)}
 .stamp{text-align:right;font-family:Georgia,"Times New Roman",serif}
-.stamp .d{font-size:calc(var(--body) * 1.5);line-height:1;letter-spacing:-0.02em}
-.stamp .w{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.44);letter-spacing:0.14em;color:#5B574C;margin-top:8px}
-.rule{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:calc(var(--body) * 0.62)}
-.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--body) * 0.4);
-  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);letter-spacing:0.1em;color:#5B574C}
-.label{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.5);letter-spacing:0.32em;color:var(--accent);
-  margin-top:calc(var(--body) * 0.7)}
-.lead{margin-top:calc(var(--body) * 0.36);font-size:calc(var(--body) * 1.2);line-height:1.45;font-weight:400;
-  letter-spacing:0.004em}
-.items{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:calc(var(--body) * 0.8);
-  border-top:1px solid var(--hair);padding-top:calc(var(--body) * 0.2)}
-.item{display:flex;gap:calc(var(--body) * 0.42);padding:calc(var(--body) * 0.34) 0}
-.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.48);color:var(--accent);
-  min-width:calc(var(--body) * 0.78);padding-top:calc(var(--body) * 0.2);letter-spacing:0.02em}
+.stamp .d{font-size:calc(var(--body) * 1.44);line-height:1;letter-spacing:-0.02em}
+.stamp .w{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.42);letter-spacing:0.14em;color:#5B574C;margin-top:7px}
+.rule{height:4px;border-top:2px solid #14130F;border-bottom:1px solid #14130F;margin-top:calc(var(--body) * 0.6)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(var(--body) * 0.38);
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.44);letter-spacing:0.08em;color:#5B574C}
+.label{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.48);letter-spacing:0.3em;color:var(--accent);
+  margin-top:calc(var(--body) * 0.66)}
+.lead{margin-top:calc(var(--body) * 0.34);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 1.14);
+  line-height:1.42;font-weight:500;letter-spacing:0.004em}
+.lead-det{margin-top:calc(var(--body) * 0.22);font-size:calc(var(--body) * 0.82);line-height:1.6;color:#4A4740}
+.items{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:calc(var(--body) * 0.72);
+  border-top:1px solid var(--hair);padding-top:calc(var(--body) * 0.1)}
+.item{display:flex;gap:calc(var(--body) * 0.4);padding:calc(var(--body) * 0.36) 0;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.item .no{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.46);color:var(--accent);
+  min-width:calc(var(--body) * 0.72);padding-top:calc(var(--body) * 0.1);letter-spacing:0.02em}
 .item .txt{flex:1}
-.item p{font-size:var(--body);line-height:1.55;line-break:strict}
-.item .src{margin-top:calc(var(--body) * 0.16)}
-.strip{margin-top:calc(var(--body) * 0.6);border-top:2px solid #14130F;padding-top:calc(var(--body) * 0.34);
-  display:flex;align-items:baseline;gap:calc(var(--body) * 0.7);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.strip .city{font-size:calc(var(--body) * 0.72)}
-.strip .temp{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 1.24);line-height:1}
-.strip .deg{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:0.42em;vertical-align:super;line-height:0;margin-left:2px}
-.strip .cond{font-size:calc(var(--body) * 0.46);color:#5B574C;letter-spacing:0.03em;line-height:1.6}
-.strip .aqi{margin-left:auto;text-align:right;font-size:calc(var(--body) * 0.42);color:#5B574C;letter-spacing:0.03em}
-.strip .aqi b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.82);color:#14130F;font-weight:400}
-.foot{margin-top:calc(var(--body) * 0.46);display:flex;justify-content:space-between;align-items:flex-end;
-  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.4);color:#8B8577;letter-spacing:0.04em}
-.foot .spec{opacity:0.8}
+.item .ttl{font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:var(--body);line-height:1.44;font-weight:500;line-break:strict}
+.item .det{margin-top:calc(var(--body) * 0.2);font-size:calc(var(--body) * 0.78);line-height:1.64;
+  color:#4A4740;line-break:strict}
+.item .src{display:block;margin-top:calc(var(--body) * 0.22);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:calc(var(--body) * 0.5);color:#7A7568;letter-spacing:0.03em;line-height:1.4}
+.bar{margin-top:auto;padding-top:calc(var(--body) * 0.3);border-top:2px solid #14130F;padding-top:calc(var(--body) * 0.3);
+  display:flex;align-items:baseline;gap:calc(var(--body) * 0.6);font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:calc(var(--body) * 0.44);color:#5B574C;letter-spacing:0.04em}
+.bar b{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--body) * 0.62);color:#14130F;font-weight:400;
+  letter-spacing:0;margin-right:calc(var(--body) * 0.14)}
+.bar .right{margin-left:auto;text-align:right;color:#8B8577}
+.foot{margin-top:calc(var(--body) * 0.38);display:flex;justify-content:space-between;align-items:baseline;
+  font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.38);color:#8B8577;letter-spacing:0.04em}
 
 .src{display:inline-block;font-family:"SimHei","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:calc(var(--body) * 0.46);
   color:#7A7568;letter-spacing:0.04em;line-height:1.5;white-space:nowrap}
@@ -74,23 +76,42 @@
 <div class="page">
   <div class="head">
     <div class="brand">每日<em>热度</em></div>
-    <div class="stamp"><div class="d">12.11</div><div class="w">五</div></div>
+    <div class="stamp"><div class="d">12.12</div><div class="w">六</div></div>
   </div>
   <div class="rule"></div>
-  <div class="meta"><span>今日要闻</span><span>第 6 — 11 条</span></div>
+  <div class="meta"><span>今日要闻</span><span>7 — 11 条</span></div>
   
-  <div class="items" style="margin-top:calc(var(--body) * 0.5);border-top:0;justify-content:space-between;">
-    <div class="item"><span class="no">06</span>
-    <div class="txt"><p>中疾控：流感病毒检测阳性率低于去年同期，全国未发现新发传染病</p><span class="src ">— 中疾控</span></div></div><div class="item"><span class="no">07</span>
-    <div class="txt"><p>女子列车上霸座自称 “养 128 个人”，西安铁警通报：系无业人员，已行拘</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">08</span>
-    <div class="txt"><p>DeepSeek 拟以约 2500 亿美元估值在上海科创板 IPO，计划明年 2 月初提交申请</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">09</span>
-    <div class="txt"><p>我国科学家完成星际空间三维 “CT” 扫描，刷新银河系结构认知</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">10</span>
-    <div class="txt"><p>中国加入世贸组织 25 周年，商务部：中国经济总量增长 11 倍多，从世界第六上升到第二位</p><span class="src ">— 60s 早报</span></div></div><div class="item"><span class="no">11</span>
-    <div class="txt"><p>英国气象局预测：2027 年 “极有可能” 成为全球有记录以来最热的一年</p><span class="src ">— 英国气象局</span></div></div>
+  <div class="items" style="margin-top:calc(var(--body) * 0.44);border-top:0;">
+    <div class="item"><span class="no">07</span>
+    <div class="txt">
+      <p class="ttl">日本拟大幅增加未来5年防卫预算</p>
+      <p class="det">日本首相高市早苗11日晚在记者会上表示，拟将2027财年起5年的防卫预算总额定为约66.3万亿日元，较当前约43万亿日元的五年防卫预算大幅增加。</p>
+      <span class="src">中新网 · 国际 · 23:39</span>
+    </div></div><div class="item"><span class="no">08</span>
+    <div class="txt">
+      <p class="ttl">内地与澳门“跨境支付通”12月14日上线支持双向即时跨境转账</p>
+      <p class="det">记者11日从澳门金融管理局(下称“金管局”)获悉，澳门金管局与中国人民银行当日联合宣布，“快速支付系统”(FPS)第三期优化成果——“跨境支付通…</p>
+      <span class="src">中新网 · 财经 · 23:40</span>
+    </div></div><div class="item"><span class="no">09</span>
+    <div class="txt">
+      <p class="ttl">港股IPO募资额有望创近五年新高 “A+H”上市公司进一步扩容</p>
+      
+      <span class="src">36氪 · 商业 · 09:30</span>
+    </div></div><div class="item"><span class="no">10</span>
+    <div class="txt">
+      <p class="ttl">多家PCB设备行业公司称下半年订单量普遍好于上半年部分订单已排产至2027年底</p>
+      <p class="det">受下游扩产、技术迭代等因素影响，2026年以来，PCB设备行业景气度持续处于高位。</p>
+      <span class="src">36氪 · 商业 · 09:19</span>
+    </div></div><div class="item"><span class="no">11</span>
+    <div class="txt">
+      <p class="ttl">纳斯达克：Anthropic、通用汽车、希尔顿、金佰利、Medline获纳入纳斯达克100指数</p>
+      
+      <span class="src">36氪 · 商业 · 09:09</span>
+    </div></div>
   </div>
   
   <footer class="foot">
-    <span>数据来源 · 60s 开放 API</span>
+    <span>标题与导语来自各媒体 RSS</span>
     <span>第 2 页 / 共 3 页</span>
   </footer>
 </div>
